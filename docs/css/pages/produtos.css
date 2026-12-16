@@ -1,0 +1,44 @@
+/* Tela Produtos */
+
+.produtos {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+.produtos-controles {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.produtos-busca {
+  width: 100%;
+}
+.produtos-busca .field-input { min-height: 48px; }
+
+.produtos-filtros {
+  /* reusa chip-row */
+}
+
+.produtos-grid {
+  display: grid;
+  gap: var(--space-5);
+  grid-template-columns: 1fr;
+}
+.produtos-grid > * { min-height: 320px; }
+
+@media (min-width: 768px) {
+  .produtos-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (min-width: 1280px) {
+  .produtos-grid { grid-template-columns: repeat(3, 1fr); }
+}
+@media (min-width: 1600px) {
+  .produtos-grid { grid-template-columns: repeat(4, 1fr); }
+}
+
+.produtos-contador {
+  color: var(--color-text-subtle);
+  font-size: var(--text-sm);
+}

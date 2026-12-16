@@ -1,0 +1,28 @@
+{
+  "name": "Portal FAJ Corretores",
+  "short_name": "FAJ Corretores",
+  "description": "Materiais, comunicados e agenda da FAJ, sempre atualizados, num só lugar.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#fcfcfe",
+  "theme_color": "#fcfcfe",
+  "lang": "pt-BR",
+  "dir": "ltr",
+  "categories": ["business", "productivity"],
+  "icons": [
+    {
+      "src": "assets/brand/icon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/brand/icon-maskable.svg",
+      "type": "image/svg+xml",
+      "sizes": "any",
+      "purpose": "maskable"
+    }
+  ]
+}

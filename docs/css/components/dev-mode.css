@@ -1,0 +1,80 @@
+/* Variação de alerta quando cenário != normal */
+.dev-panel[data-warn="true"] {
+  border-color: var(--color-warning);
+  box-shadow: var(--shadow-lg), 0 0 0 3px var(--color-warning-bg);
+}
+.dev-panel[data-warn="true"] .dev-panel-tag { color: var(--color-warning); }
+.dev-panel[data-warn="true"] .dev-panel-head { background: var(--color-warning-bg); }
+
+.dev-panel {
+  position: fixed;
+  bottom: calc(var(--bottom-nav-height) + var(--safe-bottom) + var(--space-3));
+  right: var(--space-3);
+  z-index: var(--z-dev);
+  background: var(--color-surface-1);
+  color: var(--color-text);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-lg);
+  display: flex;
+  flex-direction: column;
+  min-width: 240px;
+  max-width: calc(100vw - var(--space-6));
+  overflow: hidden;
+  font-size: var(--text-sm);
+}
+
+@media (min-width: 1024px) {
+  .dev-panel { bottom: var(--space-4); }
+}
+
+.dev-panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  background: var(--color-surface-2);
+  border-bottom: 1px solid var(--color-border);
+  cursor: pointer;
+  user-select: none;
+}
+
+.dev-panel-tag {
+  font-size: 10px;
+  font-weight: var(--weight-bold);
+  letter-spacing: 0.08em;
+  color: var(--color-primary);
+  text-transform: uppercase;
+}
+
+.dev-panel-body {
+  padding: var(--space-3);
+  display: grid;
+  gap: var(--space-3);
+}
+
+.dev-panel-row {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.dev-panel-row label {
+  font-size: var(--text-xs);
+  color: var(--color-text-subtle);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.dev-panel select {
+  width: 100%;
+  min-height: 36px;
+  padding: 0 var(--space-3);
+  background: var(--color-surface-2);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  color: var(--color-text);
+  font-size: var(--text-sm);
+}
+
+.dev-panel[data-collapsed="true"] .dev-panel-body { display: none; }

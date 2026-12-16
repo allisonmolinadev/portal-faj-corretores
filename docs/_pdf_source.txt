@@ -1,0 +1,532 @@
+Portal FAJ Corretores -- Estrutura e copy das telas
+
+Portal FAJ Corretores -- Estrutura e copy das
+telas
+
+ Nov 4, 2026 · @Eduardo Duarte
+
+Como usar este documento
+
+Este documento traz a estrutura e a copy final de cada tela do Portal FAJ Corretores. Ele
+serve para o web designer e também para colar no Claude ao gerar as telas.
+Convenções
+
+     Texto entre aspas é a copy final. Use exatamente como está.
+     Texto entre colchetes, como [Nome], é dado dinâmico que vem do sistema ou do
+     painel.
+     "Estrutura" lista os blocos da tela na ordem em que aparecem, de cima para baixo.
+     Nada de texto fora deste documento. Se faltar algum, sinalize em vez de inventar.
+     O portal tem logo própria. Use o arquivo oficial, nunca o nome escrito no lugar dela.
+Pedido sugerido para o Claude
+"Construa a tela [nome da tela] do Portal FAJ Corretores seguindo exatamente a
+estrutura e a copy deste documento. Mobile primeiro, com cara de app; no desktop, a
+mesma lógica com mais espaço. Use dados de exemplo nos campos entre colchetes. Não
+invente textos."
+
+Escopo da v1
+
+     Agora: todo o frontend, da área do corretor ao painel de gestão, com navegação,
+     estados e dados de exemplo.
+     Depois: integração com o backend (login, permissões, notificações e downloads).
+     Downloads: acontecem dentro do portal. Os arquivos ficam no Google Drive, que
+     funciona como nuvem por trás do sistema. Já confirmado com o backend. No
+     frontend, o botão "Baixar" já entra pronto, ligado a dados de exemplo.
+     Fora da v1: Galeria, Premiações e Eventos. Entram como módulos futuros, por isso o
+     painel e o menu precisam aceitar novos itens sem refazer a estrutura.
+
+Regras gerais
+
+     Plataforma: site responsivo, sem app para instalar.
+
+                                                                                                                                                                                                                                            Page 1 of 13
+Portal FAJ Corretores -- Estrutura e copy das telas
+
+     Celular: precisa parecer e funcionar como um app. Barra superior fixa, barra de
+     navegação fixa embaixo, cards grandes e fáceis de tocar.
+     Desktop: mesma estrutura e mesmos nomes. A barra de baixo vira um menu lateral e
+     o conteúdo ganha mais colunas.
+     Linhas: FAJ Invest, FAJ Level e FAJ Realiza.
+     Visibilidade: cada imobiliária vê só as linhas ou os produtos liberados para ela.
+     Comunicados e compromissos aparecem só para as imobiliárias marcadas.
+     Escrita: português do Brasil, frases curtas, só a primeira letra maiúscula em títulos e
+     botões.
+Ícone do portal
+     O ícone da FAJ Empreendimentos é o ícone do portal: aparece na aba do navegador e
+     na tela inicial do celular quando o corretor salva o portal como atalho.
+     Assim, no celular, o portal fica com cara de app instalado, com o ícone ao lado dos
+     outros apps.
+     No primeiro acesso pelo celular, um aviso discreto ensina a salvar o atalho:
+
+           Texto: "Acesse mais rápido: adicione o Portal FAJ Corretores à tela inicial do seu
+           celular."
+           Botões: "Como adicionar" e "Agora não"
+           Passo a passo no iPhone: "Toque em Compartilhar e depois em Adicionar à Tela de
+           Início."
+           Passo a passo no Android: "Toque no menu do navegador e depois em Adicionar à
+           tela inicial."
+
+Navegação
+
+Barra superior (todas as telas)
+     Logo do Portal FAJ Corretores à esquerda.
+     Sininho de notificações com contador de não lidas.
+     Ícone de perfil, que leva a "Meu perfil".
+
+Barra de navegação (celular embaixo, desktop na lateral)
+  1. "Início"
+  2. "Produtos"
+  3. "Agenda"
+  4. "Comunicados"
+
+Para a equipe FAJ, o menu ganha mais um item: "Gestão".
+
+                                                                                                                                                                                                                                            Page 2 of 13
+Portal FAJ Corretores -- Estrutura e copy das telas
+
+Tela 1 -- Login
+
+Objetivo: entrar no portal em poucos segundos.
+Estrutura
+
+  1. Logo FAJ.
+  2. Título e subtítulo.
+  3. Campo de e-mail.
+  4. Campo de senha, com ícone para mostrar e ocultar.
+  5. Botão de entrar.
+  6. Link para redefinir a senha.
+  7. Rodapé de ajuda.
+Copy
+
+     Topo: logo do Portal FAJ Corretores.
+     Subtítulo: "Materiais, comunicados e agenda da FAJ, sempre atualizados, num só
+     lugar."
+     Campo 1: "E-mail" (exemplo dentro do campo: "seu@email.com")
+     Campo 2: "Senha"
+     Botão: "Entrar"
+     Link: "Esqueci minha senha"
+     Rodapé: "Ainda não tem acesso? Fale com a equipe comercial FAJ."
+
+Tela 1.1 -- Redefinir senha
+
+Copy
+     Título: "Redefinir senha"
+     Texto: "Informe seu e-mail. Vamos enviar um link para você criar uma nova senha."
+     Campo: "E-mail"
+     Botão: "Enviar link"
+     Confirmação: "Pronto. Se este e-mail tiver acesso ao portal, o link chega em alguns
+     minutos. Confira também a caixa de spam."
+     Link: "Voltar para o login"
+
+Tela 1.2 -- Criar nova senha
+
+Copy
+
+                                                                                                                                                                                                                                            Page 3 of 13
+Portal FAJ Corretores -- Estrutura e copy das telas
+
+     Título: "Crie sua nova senha"
+     Campo 1: "Nova senha"
+     Campo 2: "Confirme a nova senha"
+     Ajuda abaixo dos campos: "Use pelo menos 8 caracteres."
+     Botão: "Salvar nova senha"
+     Confirmação: "Senha alterada. Entre com a nova senha."
+
+Tela 2 -- Início
+
+Objetivo: mostrar logo de cara os empreendimentos ativos e o que mudou desde o último
+acesso.
+Estrutura
+
+  1. Saudação.
+  2. Seus produtos: carrossel horizontal no celular, grade no desktop.
+  3. Comunicados importantes: até 3 itens.
+  4. Próximos na agenda: até 3 itens.
+  5. Atualizados recentemente: até 5 materiais.
+Copy
+
+     Saudação: "Olá, [Nome]. Seja bem-vindo(a) de volta!"
+     Saudação no primeiro acesso: "Olá, [Nome]. Seja bem-vindo(a)!"
+     Regra do [Nome]: primeiro nome do corretor. Se o login for da imobiliária, nome da
+     imobiliária.
+     Linha abaixo da saudação: "Veja o que há de novo para você."
+     Bloco 2, título: "Seus produtos" | link: "Ver todos"
+     Bloco 2, card: [Imagem de capa], [Nome do empreendimento], [Linha], [Status da
+     obra] e selo "Atualizado" quando algum material mudou nos últimos 7 dias.
+     Bloco 3, título: "Comunicados importantes" | link: "Ver todos"
+     Bloco 3, item: selo "Importante", [Título do comunicado], [Data].
+     Bloco 4, título: "Próximos na agenda" | link: "Ver agenda"
+     Bloco 4, item: [Tipo], [Título], [Data] às [Horário].
+     Bloco 5, título: "Atualizados recentemente"
+     Bloco 5, item: [Categoria] do [Empreendimento], "Atualizado em [Data]" | botão:
+     "Baixar"
+Quando um bloco estiver vazio
+     Comunicados: "Nenhum comunicado importante no momento."
+
+                                                                                                                                                                                                                                            Page 4 of 13
+Portal FAJ Corretores -- Estrutura e copy das telas
+
+     Agenda: "Nenhum compromisso nos próximos dias."
+     Atualizados: "Nenhum material atualizado recentemente."
+
+Tela 3 -- Notificações
+
+Objetivo: avisar o corretor de tudo o que mudou, sem que ele precise procurar.
+Estrutura
+No celular, abre em tela cheia. No desktop, abre como uma lista suspensa a partir do
+sininho. Itens não lidos ficam em destaque, com o mais recente no topo. Cada item mostra
+o tempo desde o envio ("há 2 h", "ontem") e leva direto ao conteúdo.
+Copy
+
+     Título: "Notificações"
+     Ação: "Marcar todas como lidas"
+     Vazio: "Tudo em dia. Nenhuma notificação nova."
+Modelos de notificação
+     Novo comunicado: "Novo comunicado: [Título]"
+     Comunicado crítico: "Comunicado importante: [Título]. Confirme a leitura."
+     Material atualizado: "[Categoria] do [Empreendimento] foi atualizado."
+     Fotos de obra: "Fotos de obra de [Mês] do [Empreendimento] já estão disponíveis."
+     Novo compromisso: "Novo na agenda: [Título], [Data]."
+     Convite para treinamento: "Sua imobiliária foi convidada: [Título], [Data]."
+     Lembrete na véspera: "Amanhã: [Título] às [Horário]."
+     Lembrete no dia: "Hoje: [Título] às [Horário]."
+
+Tela 4 -- Produtos
+
+Objetivo: mostrar todos os empreendimentos ativos que a imobiliária vende.
+Estrutura
+
+  1. Título e subtítulo.
+  2. Busca.
+  3. Filtros por linha, como botões lado a lado com rolagem horizontal no celular.
+  4. Cards dos empreendimentos: um por linha no celular, grade no desktop.
+Copy
+
+     Título: "Seus produtos"
+
+                                                                                                                                                                                                                                            Page 5 of 13
+Portal FAJ Corretores -- Estrutura e copy das telas
+
+     Subtítulo: "Os empreendimentos que a [Imobiliária] vende, com os materiais sempre
+     atualizados."
+     Busca: "Buscar empreendimento"
+     Filtros: "Todos", "FAJ Invest", "FAJ Level", "FAJ Realiza". Aparecem só as linhas
+     liberadas para a imobiliária; com uma linha só, os filtros somem.
+     Card: [Imagem de capa], [Nome do empreendimento], [Linha], [Bairro, cidade],
+     [Status da obra] | botão: "Ver materiais"
+     Busca sem resultado: "Nenhum empreendimento encontrado com esse nome."
+     Vazio: "Nenhum empreendimento liberado ainda. Fale com a equipe comercial FAJ."
+
+Tela 5 -- Página do empreendimento
+
+Objetivo: reunir tudo sobre um empreendimento: o que ele é, como está a obra e todos os
+materiais para baixar.
+Estrutura
+
+  1. Capa: imagem, [Nome do empreendimento], [Linha], [Bairro, cidade].
+  2. Atalhos para as seções, fixos abaixo da capa ao rolar: "Sobre", "Obra", "Materiais".
+  3. Seção Sobre.
+  4. Seção Obra.
+  5. Seção Materiais, com um card por categoria.
+  6. Aviso de uso no fim da página.
+Copy: Sobre
+
+     Título: "Sobre"
+     Texto: [Texto sobre o empreendimento, cadastrado no painel].
+Copy: Obra
+     Título: "Andamento da obra"
+     Campos: "Etapa atual": [Etapa] | "Previsão de entrega": [Data, quando informada no
+     painel]
+     Linha abaixo: "Atualizado em [Data]"
+     Fotos mensais: lista por mês, "[Mês/ano]" | botão: "Baixar fotos"
+Copy: Materiais
+     Título: "Materiais"
+     Cada card: nome da categoria, descrição, "Atualizado em [Data]", selo "Novo" ou
+     "Atualizado" quando for o caso | botão: "Baixar"
+
+                                                                                                                                                                                                                                            Page 6 of 13
+Portal FAJ Corretores -- Estrutura e copy das telas
+
+     Enquanto baixa: "Baixando..." | ao concluir: "Download concluído."
+     Categorias iniciais (o painel permite criar outras):
+
+           "Book": "Apresentação completa do empreendimento."
+           "Fotos de obra": "Registros mensais do andamento da obra."
+           "3D": "Perspectivas e imagens do projeto."
+           "Posts e criativos": "Peças para redes sociais e anúncios."
+           "Vídeos": "Filmes e vídeos do empreendimento."
+     Categoria sem arquivo: "Este material ainda não está disponível."
+Aviso de uso
+     "Use os materiais como estão. Para qualquer ajuste, fale com a equipe comercial FAJ."
+
+Tela 6 -- Comunicados
+
+Objetivo: concentrar os avisos oficiais da FAJ e garantir a leitura dos mais importantes.
+Estrutura
+
+  1. Título e subtítulo.
+  2. Filtros por categoria e opção de ver só os não lidos.
+  3. Lista de comunicados, do mais recente para o mais antigo.
+Copy: lista
+
+     Título: "Comunicados"
+     Subtítulo: "Avisos oficiais da FAJ para a sua imobiliária."
+     Filtros: "Todos", "Comercial", "Obra", "Eventos", "Institucional"
+     Opção: "Só não lidos"
+     Item: selo "Importante" quando for o caso, [Título], [Categoria], [Data], [Primeira linha
+     do texto].
+     Vazio: "Nenhum comunicado por aqui. Quando houver novidade, você recebe uma
+     notificação."
+Copy: comunicado aberto
+     [Título], [Categoria], [Data], [Texto completo].
+     Arquivo anexo, quando houver: "Baixar anexo"
+     Comunicado crítico, botão fixo no fim: "Li e entendi"
+     Depois da confirmação: "Leitura confirmada em [Data]."
+
+                                                                                                                                                                                                                                            Page 7 of 13
+Portal FAJ Corretores -- Estrutura e copy das telas
+
+Tela 7 -- Agenda
+
+Objetivo: mostrar os próximos compromissos da imobiliária, com lembretes.
+Estrutura
+
+  1. Título e subtítulo.
+  2. Filtros por tipo.
+  3. Lista por data no celular. No desktop, a lista pode vir ao lado de um calendário do mês.
+Copy: lista
+
+     Título: "Agenda"
+     Subtítulo: "Treinamentos, plantões, lançamentos e eventos da sua imobiliária."
+     Filtros: "Todos", "Treinamentos", "Plantões", "Lançamentos", "Eventos", "Prazos"
+     Item: [Tipo], [Título], [Data] às [Horário], [Local ou link]. Treinamentos levam o selo
+     "Convite".
+     Vazio: "Nenhum compromisso agendado."
+Copy: compromisso aberto
+     [Título], [Tipo], [Data] às [Horário], [Local ou link], [Descrição].
+     Botão: "Adicionar ao meu calendário" (se o desenvolvimento permitir).
+Regra: treinamentos aparecem só para as imobiliárias convidadas.
+
+Tela 8 -- Meu perfil
+
+Copy
+     Título: "Meu perfil"
+     Dados: [Nome], [E-mail], [Imobiliária]
+     Botão: "Alterar senha"
+     Bloco de contato: "Precisa de algo? Fale com a equipe comercial FAJ." | [Nome do
+     gestor comercial responsável] e [Contato]
+     Links: "Aviso de privacidade" e "Termos de uso"
+     Botão: "Sair"
+
+Painel de gestão
+
+Acessado pelo item "Gestão" do menu, visível só para a equipe FAJ. Funciona bem no
+desktop e também no celular, para publicações rápidas.
+Como funcionam os acessos
+
+                                                                                                                                                                                                                                            Page 8 of 13
+Portal FAJ Corretores -- Estrutura e copy das telas
+
+Cada pessoa da equipe FAJ tem o próprio acesso, com permissões definidas módulo por
+módulo. Os perfis-base só preenchem as permissões iniciais; depois, cada pessoa pode
+ser ajustada individualmente.
+
+     Administrador geral: acesso a todos os módulos, inclusive "Equipe e permissões".
+     Para os gestores selecionados.
+     Gestor comercial: começa com Comunicados, Agenda, Imobiliárias e corretores, e
+     Uso do portal.
+     Marketing: começa com Empreendimentos, Materiais, Comunicados e Agenda.
+     Corretor: não vê o painel.
+Para cada módulo, a permissão pode ser "Sem acesso", "Ver" ou "Editar".
+Menu do painel (v1): "Empreendimentos", "Materiais", "Comunicados", "Agenda",
+"Imobiliárias e corretores", "Equipe e permissões", "Uso do portal"
+Módulos futuros: Premiações, Eventos e Galeria. Quando entrarem, ganham o mesmo
+controle de permissões.
+
+Empreendimentos
+
+     Botão: "Novo empreendimento"
+     Campos: "Nome", "Linha" com as opções "FAJ Invest", "FAJ Level" e "FAJ Realiza",
+     "Bairro e cidade", "Imagem de capa", "Sobre", "Etapa atual da obra", "Previsão de
+     entrega (opcional)", "Status" com as opções "Ativo" e "Inativo"
+     Ajuda do campo Status: "Empreendimentos inativos deixam de aparecer para os
+     corretores."
+     Botão: "Salvar empreendimento"
+     Confirmação: "Empreendimento salvo."
+
+Materiais
+
+     Botão: "Adicionar material"
+     Campos: "Empreendimento", "Categoria", "Nome do material", "Arquivo no Drive",
+     "Data de atualização", "Mês de referência" (aparece só para fotos de obra)
+     Ajuda do campo Arquivo: "Cole o link do arquivo ou da pasta no Google Drive. O
+     corretor baixa pelo portal."
+     Opção: "Avisar os corretores sobre esta atualização"
+     Botão: "Salvar material"
+     Confirmação: "Material salvo."
+     Confirmação com aviso: "Material salvo. Os corretores receberam uma notificação."
+     Erro: "Não encontramos este arquivo no Drive. Confira o link."
+
+                                                                                                                                                                                                                                            Page 9 of 13
+Portal FAJ Corretores -- Estrutura e copy das telas
+
+Comunicados
+
+     Botão: "Novo comunicado"
+     Campos: "Título", "Categoria", "Texto", "Anexo do Drive (opcional)", "Importância",
+     "Enviar para", "Sai do ar em"
+     Opções de Importância: "Normal", "Importante", "Crítico (pede confirmação de
+     leitura)"
+     Opções de Enviar para: "Todas as imobiliárias" ou "Escolher imobiliárias"
+     Botão: "Publicar comunicado"
+     Confirmação: "Comunicado publicado."
+
+Agenda
+
+     Botão: "Novo compromisso"
+     Campos: "Tipo", "Título", "Data", "Horário", "Local ou link", "Descrição", "Imobiliárias
+     convidadas", "Lembrete"
+     Opções de Lembrete: "1 dia antes", "1 hora antes", "Sem lembrete"
+     Botão: "Salvar compromisso"
+     Confirmação: "Compromisso salvo. As imobiliárias convidadas receberam uma
+     notificação."
+     Erro: "Escolha pelo menos uma imobiliária para publicar o treinamento."
+
+Imobiliárias e corretores
+
+     Abas: "Imobiliárias" e "Corretores"
+     Imobiliária, botão: "Nova imobiliária" | campos: "Nome", "Gestor comercial
+     responsável", "Linhas liberadas" (FAJ Invest, FAJ Level, FAJ Realiza), "Produtos
+     específicos (opcional)"
+     Ajuda do campo Produtos específicos: "Use quando a imobiliária vende só alguns
+     empreendimentos da linha."
+     Corretor, botão: "Novo corretor" | campos: "Nome", "E-mail", "Imobiliária"
+     Botão: "Enviar convite"
+     Confirmação: "Convite enviado para [E-mail]."
+     Desativar, pergunta: "Desativar o acesso de [Nome]? A pessoa não vai mais conseguir
+     entrar no portal." | botões: "Desativar acesso" e "Cancelar"
+     Confirmação: "Acesso desativado."
+
+Equipe e permissões
+
+     Botão: "Novo membro da equipe"
+
+                                                                                                                                                                                                                                          Page 10 of 13
+Portal FAJ Corretores -- Estrutura e copy das telas
+
+     Campos: "Nome", "E-mail", "Perfil-base" com as opções "Administrador geral", "Gestor
+     comercial" e "Marketing"
+     Lista de permissões: um item por módulo, com as opções "Sem acesso", "Ver" e
+     "Editar"
+     Ajuda: "O perfil-base preenche as permissões. Ajuste módulo por módulo, se
+     precisar."
+     Botão: "Enviar convite"
+     Confirmação: "Convite enviado para [E-mail]."
+     Editar permissões, confirmação: "Permissões atualizadas."
+     Desativar: mesma pergunta e confirmação de "Imobiliárias e corretores".
+
+Uso do portal
+
+Objetivo: saber quem está acessando, quem não está e quais materiais estão sendo
+baixados. Tudo fica dentro desta tela, sem alertas espalhados pelo painel.
+Regra: como o download acontece dentro do portal, os downloads podem ser contados.
+Na v1, a tela usa dados de exemplo até a integração com o backend.
+Estrutura
+
+  1. Filtros no topo.
+  2. Números principais, em cards.
+  3. Listas: materiais mais baixados, materiais sem download e imobiliárias sem acesso.
+  4. Leitura de comunicados.
+Copy: filtros
+
+     "Período": "Últimos 7 dias", "Últimos 30 dias", "Últimos 90 dias"
+     "Imobiliária": "Todas" ou uma específica
+     "Linha": "Todas", "FAJ Invest", "FAJ Level", "FAJ Realiza"
+     "Empreendimento": "Todos" ou um específico
+Copy: indicadores (nome e descrição curta)
+     "Corretores ativos": "Entraram no portal no período."
+     "Nunca acessaram": "Receberam acesso e ainda não entraram."
+     "Sem acesso há 15 dias": "Não entram no portal há mais de 15 dias."
+     "Materiais mais baixados": "Downloads feitos pelo portal no período."
+     "Materiais sem download": "Nenhum download no período."
+     "Versão mais recente": "Corretores que já baixaram a versão atualizada de um
+     material."
+
+                                                                                                                                                                                                                                          Page 11 of 13
+Portal FAJ Corretores -- Estrutura e copy das telas
+
+     "Leitura de comunicados": "Quem visualizou e quem confirmou a leitura."
+
+Mensagens do sistema
+
+Erros
+     Login inválido: "E-mail ou senha incorretos. Confira e tente de novo."
+     Acesso desativado: "Seu acesso está desativado. Fale com a equipe comercial FAJ."
+     Falha no download: "Não foi possível baixar este arquivo. Tente de novo ou avise a
+     equipe comercial FAJ."
+     Sem internet: "Sem conexão. Confira sua internet e tente de novo."
+     Sessão expirada: "Sua sessão expirou. Entre de novo para continuar."
+     Página não encontrada: "Esta página não existe ou foi removida." | botão: "Voltar para o
+     início"
+
+Selos
+     "Novo": material ou comunicado publicado nos últimos 7 dias.
+     "Atualizado": material trocado nos últimos 7 dias.
+     "Importante": comunicado marcado como importante ou crítico.
+     "Convite": treinamento para o qual a imobiliária foi convidada.
+
+E-mails
+
+Boas-vindas (convite de acesso)
+Por segurança, o e-mail leva um link para a pessoa criar a própria senha, em vez de mandar
+a senha por escrito.
+
+     Assunto: "Seu acesso ao Portal FAJ Corretores"
+     Texto: "Olá, [Nome]. A [Imobiliária] agora tem acesso ao Portal FAJ Corretores. Lá
+     você encontra os materiais dos empreendimentos, os comunicados e a agenda da FAJ,
+     sempre atualizados."
+     Linha de acesso: "Seu login: [E-mail]"
+     Botão: "Criar minha senha"
+     Rodapé: "Dúvidas? Fale com a equipe comercial FAJ."
+     Para a equipe FAJ, o mesmo e-mail troca a segunda frase por: "Você foi adicionado(a)
+     à equipe de gestão do portal."
+Redefinição de senha
+     Assunto: "Redefina sua senha do Portal FAJ Corretores"
+
+                                                                                                                                                                                                                                          Page 12 of 13
+Portal FAJ Corretores -- Estrutura e copy das telas
+
+     Texto: "Recebemos um pedido para redefinir sua senha. Se foi você, use o botão
+     abaixo. O link vale por 1 hora."
+     Botão: "Criar nova senha"
+     Rodapé: "Não pediu? Ignore este e-mail. Sua senha continua a mesma."
+
+Privacidade (rascunho para o jurídico)
+
+Estes textos são rascunhos. Precisam ser validados pelo jurídico antes de publicar.
+Aviso no primeiro acesso
+
+     Título: "Antes de começar"
+     Texto: "Para melhorar o portal, registramos seus acessos, os materiais que você baixa
+     e a leitura dos comunicados. Esses dados são usados apenas pela FAJ para entender
+     como o portal está sendo usado."
+     Link: "Ler o aviso de privacidade"
+     Botão: "Entendi"
+Termos de uso: pontos que o texto final precisa cobrir
+     Os materiais são de uso exclusivo para a venda dos empreendimentos FAJ.
+     O login é pessoal e não pode ser compartilhado.
+     Os materiais não podem ser alterados sem autorização da FAJ.
+
+Pendências antes de finalizar
+
+     Logo, ícone e identidade visual: o designer precisa da logo do Portal FAJ Corretores,
+     do ícone da FAJ Empreendimentos (em alta resolução, de preferência SVG), do
+     manual de marca da FAJ e das logos das três linhas.
+     Contato do comercial: definir o que aparece em "Meu perfil" (nome do gestor,
+     WhatsApp, e-mail).
+     Jurídico: validar o aviso de privacidade e os termos de uso.
+     Backend: download pelo portal com o Drive como nuvem, login, permissões e
+     notificações entram na integração depois do frontend.
+     "Adicionar ao meu calendário": confirmar com o desenvolvimento se é viável.
+
+                                                                                                                                                                                                                                          Page 13 of 13
+

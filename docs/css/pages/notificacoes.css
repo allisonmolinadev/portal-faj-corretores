@@ -1,0 +1,95 @@
+/* Tela Notificações (tela cheia no mobile, dropdown no desktop). */
+
+.notifs {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.notifs-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  flex-wrap: wrap;
+}
+.notifs-titulo {
+  font-size: var(--text-xl);
+  font-weight: var(--weight-bold);
+  line-height: var(--leading-tight);
+}
+.notifs-acao {
+  background: transparent;
+  color: var(--color-primary);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-md);
+}
+.notifs-acao:hover { background: var(--color-primary-soft); }
+.notifs-acao:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.notifs-list {
+  display: flex;
+  flex-direction: column;
+  background: var(--color-surface-1);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+
+.notif {
+  display: grid;
+  grid-template-columns: 40px 1fr auto;
+  align-items: start;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border-bottom: 1px solid var(--color-border);
+  color: var(--color-text);
+  text-decoration: none;
+  transition: background var(--duration-fast) var(--ease-standard);
+}
+.notif:last-child { border-bottom: 0; }
+.notif:hover { background: var(--color-surface-2); }
+
+.notif-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-circle);
+  background: var(--color-surface-2);
+  color: var(--color-text-muted);
+  display: grid;
+  place-items: center;
+  flex: none;
+  margin-top: 2px;
+}
+
+.notif-text {
+  font-size: var(--text-sm);
+  line-height: var(--leading-snug);
+  color: var(--color-text);
+}
+.notif-when {
+  font-size: var(--text-xs);
+  color: var(--color-text-subtle);
+  white-space: nowrap;
+  padding-top: 4px;
+}
+
+.notif.is-unread { background: var(--color-primary-soft); }
+.notif.is-unread .notif-text { font-weight: var(--weight-semibold); }
+.notif.is-unread .notif-icon { background: var(--color-primary-soft); color: var(--color-primary); }
+
+/* Variante dropdown (desktop) — mesmas classes, container diferente. */
+.notif-panel .notifs {
+  gap: var(--space-3);
+}
+.notif-panel .notifs-head {
+  padding: var(--space-4) var(--space-4) 0;
+}
+.notif-panel .notifs-list {
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}

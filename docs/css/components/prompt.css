@@ -1,0 +1,140 @@
+/* Avisos globais: instalar atalho, privacidade, banner offline, barra sessão. */
+
+.prompt {
+  position: fixed;
+  z-index: var(--z-dropdown);
+  background: var(--color-surface-1);
+  background-image: var(--surface-highlight);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-lg);
+  padding: var(--space-5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+/* Bottom-sheet no mobile */
+.prompt-bottom {
+  left: calc(var(--space-3) + var(--safe-left));
+  right: calc(var(--space-3) + var(--safe-right));
+  bottom: calc(var(--bottom-nav-height) + var(--safe-bottom) + var(--space-4));
+}
+
+@media (min-width: 768px) {
+  .prompt-bottom {
+    left: auto;
+    right: var(--space-5);
+    bottom: calc(var(--space-5) + var(--safe-bottom));
+    max-width: 420px;
+  }
+}
+
+.prompt-head {
+  display: flex;
+  gap: var(--space-3);
+  align-items: center;
+}
+.prompt-head-icon {
+  width: 44px; height: 44px;
+  border-radius: var(--radius-md);
+  background: var(--color-primary-soft);
+  color: var(--color-primary);
+  display: grid; place-items: center;
+  flex: none;
+}
+.prompt-title {
+  font-size: var(--text-md);
+  font-weight: var(--weight-bold);
+  letter-spacing: var(--tracking-tight);
+  line-height: var(--leading-snug);
+}
+.prompt-text {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+  line-height: var(--leading-snug);
+}
+.prompt-actions {
+  display: flex;
+  gap: var(--space-2);
+  justify-content: flex-end;
+  flex-wrap: wrap;
+}
+
+/* Lista de passos (iOS / Android) */
+.prompt-steps {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-4);
+  background: var(--color-surface-2);
+  border-radius: var(--radius-md);
+}
+.prompt-step-label {
+  font-size: 11px;
+  letter-spacing: var(--tracking-wider);
+  text-transform: uppercase;
+  color: var(--color-text-subtle);
+  font-weight: var(--weight-bold);
+}
+.prompt-step-text { font-size: var(--text-sm); }
+
+/* Modal centralizado (aviso de privacidade) */
+.prompt-center {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-modal);
+  background: var(--color-overlay);
+  display: grid;
+  place-items: center;
+  padding: var(--space-4);
+}
+.prompt-center .prompt {
+  position: relative;
+  width: 100%;
+  max-width: 480px;
+  box-shadow: var(--shadow-lg);
+  animation: prompt-in var(--duration-slow) var(--ease-out);
+}
+@keyframes prompt-in {
+  from { opacity: 0; transform: translateY(12px) scale(0.98); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* Banner offline (topo da tela, acima da topbar) */
+.offline-banner {
+  position: fixed;
+  top: calc(var(--safe-top) + var(--space-2));
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: calc(var(--z-topbar) + 1);
+  background: var(--color-warning-bg);
+  color: var(--color-warning);
+  border: 1px solid transparent;
+  border-radius: var(--radius-pill);
+  padding: var(--space-2) var(--space-5);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  box-shadow: var(--shadow-lg);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  max-width: calc(100vw - var(--space-6));
+}
+
+/* Variante como botão de fechar no prompt */
+.prompt-close {
+  position: absolute;
+  top: var(--space-3);
+  right: var(--space-3);
+  background: transparent;
+  color: var(--color-text-muted);
+  min-height: 32px;
+  min-width: 32px;
+  border-radius: var(--radius-md);
+  display: grid;
+  place-items: center;
+}
+.prompt-close:hover { background: var(--color-surface-2); color: var(--color-text); }

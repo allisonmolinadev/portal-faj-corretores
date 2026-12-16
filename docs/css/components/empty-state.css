@@ -1,0 +1,26 @@
+.empty {
+  display: grid;
+  gap: var(--space-4);
+  justify-items: center;
+  text-align: center;
+  padding: var(--space-8) var(--space-4);
+  color: var(--color-text-muted);
+}
+
+.empty-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: var(--radius-circle);
+  background: var(--color-surface-2);
+  color: var(--color-text-subtle);
+  display: grid;
+  place-items: center;
+}
+
+.empty-title {
+  font-size: var(--text-md);
+  color: var(--color-text);
+  font-weight: var(--weight-semibold);
+}
+
+.empty-text { max-width: 36ch; font-size: var(--text-sm); }

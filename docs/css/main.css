@@ -1,0 +1,37 @@
+@import "base/fonts.css";
+@import "base/tokens.css";
+@import "base/reset.css";
+@import "base/typography.css";
+
+@import "components/button.css";
+@import "components/input.css";
+@import "components/card.css";
+@import "components/badge.css";
+@import "components/chip.css";
+@import "components/modal.css";
+@import "components/toast.css";
+@import "components/skeleton.css";
+@import "components/empty-state.css";
+@import "components/tabs.css";
+@import "components/dev-mode.css";
+@import "components/prompt.css";
+@import "components/file-list.css";
+@import "components/file-preview.css";
+
+@import "layout/app-shell.css";
+@import "layout/topbar.css";
+@import "layout/bottom-nav.css";
+@import "layout/sidebar.css";
+
+@import "pages/placeholder.css";
+@import "pages/auth.css";
+@import "pages/inicio.css";
+@import "pages/notificacoes.css";
+@import "pages/produtos.css";
+@import "pages/empreendimento.css";
+@import "pages/comunicados.css";
+@import "pages/agenda.css";
+@import "pages/perfil.css";
+@import "pages/gestao.css";
+@import "pages/design-system.css";
+@import "pages/uso.css";

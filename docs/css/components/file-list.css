@@ -1,0 +1,166 @@
+/* Navegador de arquivos dentro de uma pasta do Drive (via portal). */
+
+.file-list {
+  display: grid;
+  gap: var(--space-2);
+  grid-template-columns: 1fr;
+  padding: var(--space-3);
+  background: var(--color-surface-2);
+  border-radius: var(--radius-md);
+  margin-top: var(--space-3);
+}
+
+@media (min-width: 768px) {
+  .file-list { grid-template-columns: repeat(2, 1fr); }
+}
+@media (min-width: 1280px) {
+  .file-list { grid-template-columns: repeat(3, 1fr); }
+}
+
+.file-item {
+  display: grid;
+  grid-template-columns: 44px 1fr auto;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3);
+  background: var(--color-surface-1);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  transition: background var(--duration-fast) var(--ease-standard);
+}
+.file-item:hover { background: var(--color-surface-2); }
+
+.file-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-md);
+  display: grid;
+  place-items: center;
+  flex: none;
+  color: #fff;
+  background: var(--color-primary);
+}
+.file-icon-img      { background: #10b981; }  /* verde */
+.file-icon-pdf      { background: #dc2626; }  /* vermelho */
+.file-icon-video    { background: #a855f7; }  /* roxo */
+.file-icon-zip      { background: #f59e0b; }  /* laranja */
+.file-icon-outro    { background: var(--color-primary); }
+
+.file-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.file-nome {
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+  color: var(--color-text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.file-meta {
+  font-size: 11px;
+  color: var(--color-text-subtle);
+  display: flex;
+  gap: var(--space-2);
+}
+.file-meta span + span::before {
+  content: "·";
+  margin-right: var(--space-2);
+  color: var(--color-border-strong);
+}
+
+.file-list-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-2) var(--space-3);
+  grid-column: 1 / -1;
+}
+.file-list-count {
+  font-size: 11px;
+  color: var(--color-text-subtle);
+  letter-spacing: var(--tracking-wider);
+  text-transform: uppercase;
+  font-weight: var(--weight-bold);
+}
+
+/* Botão colapsável "Ver arquivos" */
+.file-folder {
+  background: var(--color-surface-1);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+.file-folder-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  cursor: pointer;
+  width: 100%;
+  background: transparent;
+  color: var(--color-text);
+  text-align: left;
+  transition: background var(--duration-fast) var(--ease-standard);
+}
+.file-folder-head:hover { background: var(--color-surface-2); }
+
+.file-folder-left {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-width: 0;
+}
+.file-folder-icon {
+  width: 40px; height: 40px;
+  border-radius: var(--radius-md);
+  background: var(--color-primary-soft);
+  color: var(--color-primary);
+  display: grid; place-items: center;
+  flex: none;
+}
+.file-folder-labels { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.file-folder-titulo-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+.file-folder-nome { font-weight: var(--weight-semibold); text-transform: capitalize; }
+.file-folder-sub { font-size: 11px; color: var(--color-text-subtle); }
+
+.file-folder-actions {
+  display: flex;
+  gap: var(--space-2);
+  align-items: center;
+}
+
+.file-folder-chev {
+  transition: transform var(--duration-base) var(--ease-standard);
+  color: var(--color-text-subtle);
+  display: inline-flex;
+}
+.file-folder[data-open="true"] .file-folder-chev { transform: rotate(180deg); }
+
+/* Itens de arquivo dentro do card já aberto */
+.file-folder[data-open="true"] .file-list { display: grid; }
+.file-folder[data-open="false"] .file-list { display: none; }
+
+.file-list-empty {
+  padding: var(--space-5) var(--space-4);
+  color: var(--color-text-subtle);
+  text-align: center;
+  font-size: var(--text-sm);
+}
+
+.file-list-loading {
+  padding: var(--space-5) var(--space-4);
+  color: var(--color-text-subtle);
+  text-align: center;
+  font-size: var(--text-sm);
+}

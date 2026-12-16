@@ -1,0 +1,29 @@
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: 5px 11px;
+  border-radius: var(--radius-pill);
+  font-size: 11px;
+  font-weight: var(--weight-bold);
+  line-height: 1;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.badge-primary   { background: var(--color-primary); color: var(--color-text-on-primary); }
+.badge-soft      { background: var(--color-primary-soft); color: var(--color-primary); }
+.badge-success   { background: var(--color-success-bg); color: var(--color-success); }
+.badge-warning   { background: var(--color-warning-bg); color: var(--color-warning); }
+.badge-danger    { background: var(--color-danger-bg); color: var(--color-danger); }
+.badge-info      { background: var(--color-info-bg); color: var(--color-info); }
+.badge-neutral   { background: var(--color-surface-2); color: var(--color-text-muted); }
+
+.badge-novo        { background: var(--color-success-bg); color: var(--color-success); }
+.badge-atualizado  { background: var(--color-info-bg); color: var(--color-info); }
+.badge-importante  { background: var(--color-warning-bg); color: var(--color-warning); }
+.badge-convite     { background: var(--color-primary-soft); color: var(--color-primary); }
+
+.badge-line-invest  { background: rgba(16,185,129,0.15); color: var(--line-invest); }
+.badge-line-level   { background: rgba(245,158,11,0.15); color: var(--line-level); }
+.badge-line-realiza { background: rgba(239,68,68,0.15);  color: var(--line-realiza); }

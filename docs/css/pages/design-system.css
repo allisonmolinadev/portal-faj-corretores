@@ -1,0 +1,167 @@
+/* Vitrine do design system — visível só com ?dev=1 em #/dev/design-system */
+
+.ds {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-9);
+  max-width: var(--page-max);
+  margin: 0 auto;
+}
+
+.ds-head {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding-bottom: var(--space-4);
+  border-bottom: 1px solid var(--color-border);
+}
+.ds-title {
+  font-size: var(--text-3xl);
+  font-weight: var(--weight-extrabold);
+  letter-spacing: var(--tracking-tight);
+  line-height: var(--leading-tight);
+}
+.ds-sub { color: var(--color-text-muted); max-width: 72ch; }
+
+.ds-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+.ds-section-label {
+  font-size: var(--text-xs);
+  letter-spacing: var(--tracking-wider);
+  text-transform: uppercase;
+  color: var(--color-text-subtle);
+  font-weight: var(--weight-bold);
+}
+.ds-section-title {
+  font-size: var(--text-xl);
+  font-weight: var(--weight-bold);
+  letter-spacing: var(--tracking-tight);
+}
+
+.ds-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  align-items: center;
+}
+
+.ds-grid {
+  display: grid;
+  gap: var(--space-4);
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+}
+
+.ds-stage {
+  padding: var(--space-6);
+  border-radius: var(--radius-xl);
+  background: var(--color-surface-1);
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-md);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.ds-theme-switch {
+  display: inline-flex;
+  padding: 2px;
+  background: var(--color-surface-2);
+  border-radius: var(--radius-pill);
+  gap: 2px;
+}
+.ds-theme-switch button {
+  padding: 6px 14px;
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  color: var(--color-text-muted);
+  border-radius: var(--radius-pill);
+}
+.ds-theme-switch button[aria-pressed="true"] {
+  background: var(--color-primary);
+  color: var(--color-text-on-primary);
+}
+
+.ds-dual {
+  display: grid;
+  gap: var(--space-4);
+  grid-template-columns: 1fr;
+}
+@media (min-width: 1024px) {
+  .ds-dual { grid-template-columns: 1fr 1fr; }
+}
+
+.ds-swatch {
+  aspect-ratio: 3 / 2;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm) inset 0 0 0 1px var(--color-border);
+  display: grid;
+  grid-template-rows: 1fr auto;
+}
+.ds-swatch-top { border-radius: var(--radius-lg) var(--radius-lg) 0 0; }
+.ds-swatch-label {
+  padding: var(--space-2) var(--space-3);
+  background: var(--color-surface-1);
+  color: var(--color-text);
+  border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+  font-size: var(--text-xs);
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-2);
+  border-top: 1px solid var(--color-border);
+}
+.ds-swatch-name { font-weight: var(--weight-semibold); }
+.ds-swatch-code { color: var(--color-text-subtle); font-family: Consolas, Menlo, monospace; }
+
+.ds-type-sample { padding: var(--space-3) 0; border-bottom: 1px dashed var(--color-border); }
+.ds-type-sample:last-child { border-bottom: 0; }
+.ds-type-sample .label {
+  display: inline-block;
+  font-size: var(--text-xs);
+  color: var(--color-text-subtle);
+  letter-spacing: var(--tracking-wider);
+  text-transform: uppercase;
+  margin-bottom: var(--space-1);
+}
+
+.ds-callout {
+  padding: var(--space-6);
+  border-radius: var(--radius-xl);
+  background: var(--color-primary);
+  color: var(--color-text-on-primary);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  box-shadow: var(--shadow-primary), var(--shadow-md);
+}
+.ds-callout-eyebrow {
+  font-size: var(--text-xs);
+  letter-spacing: var(--tracking-wider);
+  text-transform: uppercase;
+  opacity: 0.8;
+  font-weight: var(--weight-bold);
+}
+.ds-callout-title {
+  font-size: var(--text-2xl);
+  font-weight: var(--weight-extrabold);
+  letter-spacing: var(--tracking-tight);
+  line-height: var(--leading-tight);
+}
+
+.ds-chip-area {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  align-items: center;
+}
+
+.ds-code {
+  font-family: Consolas, Menlo, monospace;
+  font-size: var(--text-xs);
+  color: var(--color-text-subtle);
+  background: var(--color-surface-2);
+  padding: 2px 8px;
+  border-radius: var(--radius-sm);
+}

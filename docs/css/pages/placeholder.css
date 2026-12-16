@@ -1,0 +1,46 @@
+.placeholder {
+  display: grid;
+  place-items: center;
+  padding: var(--space-9) var(--space-4);
+  text-align: center;
+  min-height: 60dvh;
+}
+
+.placeholder-card {
+  background: var(--color-surface-1);
+  background-image: var(--surface-highlight);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-2xl);
+  box-shadow: var(--shadow-lg);
+  padding: var(--space-9);
+  display: grid;
+  gap: var(--space-4);
+  justify-items: center;
+  max-width: 560px;
+  width: 100%;
+}
+
+.placeholder-icon {
+  width: 72px; height: 72px;
+  border-radius: var(--radius-xl);
+  background: var(--color-primary-soft);
+  color: var(--color-primary);
+  display: grid; place-items: center;
+}
+.placeholder-icon svg { width: 36px; height: 36px; }
+
+.placeholder-tag {
+  font-size: 11px;
+  font-weight: var(--weight-bold);
+  color: var(--color-primary);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-wider);
+}
+
+.placeholder-title {
+  font-size: var(--text-2xl);
+  font-weight: var(--weight-extrabold);
+  letter-spacing: var(--tracking-tight);
+  line-height: var(--leading-tight);
+}
+.placeholder-text { color: var(--color-text-muted); max-width: 44ch; font-size: var(--text-base); line-height: var(--leading-snug); }

@@ -1,0 +1,112 @@
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.field-label {
+  font-size: var(--text-xs);
+  font-weight: var(--weight-semibold);
+  color: var(--color-text-muted);
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.field-input,
+.field-textarea,
+.field-select {
+  width: 100%;
+  min-height: 52px;
+  padding: 0 var(--space-4);
+  background: var(--color-surface-2);
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
+  color: var(--color-text);
+  font-size: var(--text-base);
+  transition:
+    border-color var(--duration-fast) var(--ease-standard),
+    background var(--duration-fast) var(--ease-standard),
+    box-shadow var(--duration-fast) var(--ease-standard);
+}
+
+.field-textarea {
+  min-height: 128px;
+  padding: var(--space-3) var(--space-4);
+  resize: vertical;
+}
+
+.field-input::placeholder,
+.field-textarea::placeholder {
+  color: var(--color-text-subtle);
+}
+
+.field-input:hover,
+.field-textarea:hover,
+.field-select:hover {
+  background: color-mix(in oklab, var(--color-surface-2) 60%, var(--color-surface-3) 40%);
+}
+
+.field-input:focus,
+.field-textarea:focus,
+.field-select:focus {
+  outline: none;
+  background: var(--color-surface-1);
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 4px var(--color-primary-focus);
+}
+
+.field[data-invalid="true"] .field-input,
+.field[data-invalid="true"] .field-textarea,
+.field[data-invalid="true"] .field-select {
+  border-color: var(--color-danger);
+  background: var(--color-danger-bg);
+}
+
+.field-hint {
+  font-size: var(--text-xs);
+  color: var(--color-text-subtle);
+}
+
+.field-error {
+  font-size: var(--text-xs);
+  color: var(--color-danger);
+  font-weight: var(--weight-semibold);
+}
+
+/* Campo com afixo à direita (ex.: olho da senha) */
+.field-affix {
+  position: relative;
+}
+.field-affix .field-input { padding-right: 52px; }
+.field-affix .field-affix-btn {
+  position: absolute;
+  right: var(--space-2);
+  top: 50%;
+  transform: translateY(-50%);
+  min-height: 36px;
+  min-width: 36px;
+  border-radius: var(--radius-md);
+  color: var(--color-text-muted);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  cursor: pointer;
+}
+.field-affix .field-affix-btn:hover { background: var(--color-surface-1); color: var(--color-text); }
+
+/* Busca com ícone à esquerda */
+.search-field {
+  position: relative;
+}
+.search-field .field-input { padding-left: 48px; }
+.search-field .search-icon {
+  position: absolute;
+  left: var(--space-4);
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--color-text-subtle);
+  pointer-events: none;
+}
+.search-field .field-input:focus ~ .search-icon,
+.search-field:focus-within .search-icon { color: var(--color-primary); }

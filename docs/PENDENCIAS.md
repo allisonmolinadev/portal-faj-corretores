@@ -1,0 +1,111 @@
+# Pendências — Portal FAJ Corretores
+
+Lista viva. Atualizar ao final de cada fase.
+
+## 1. Copy faltante
+
+Itens marcados no código como `[FALTA COPY: ...]`. Propostas iniciais aplicadas — pendentes de validação pela equipe de produto.
+
+- [x] **Seletor de tema em "Meu perfil"** — "Aparência" + "Claro / Escuro / Automático" (`PERFIL.tema`). *(Fase 6)*
+- [x] **Confirmação de "Marcar todas como lidas"** — toast "Tudo marcado como lido." (`NOTIFICACOES.marcarTodasConfirmacao`). *(Fase 4)*
+- [x] **Confirmação de "Sair"** — diálogo "Sair do portal? / Você vai precisar entrar de novo para continuar." (`PERFIL.sairConfirm`). *(Fase 6)*
+- [x] **Mensagem "As senhas não conferem."** centralizada em `CRIAR_SENHA.senhasNaoConferem`. *(Fase 3)*
+- [x] **Rótulos do modo offline** — banner superior "Você está sem conexão. Algumas ações podem não funcionar." (`ERROS.bannerOffline`), separado de `ERROS.semInternet` (usado inline em falhas). *(Fase 9)*
+- [x] **Eyebrows do Bento Grid no Início** — "Destaque" / "Comunicado" / "Próximo na agenda" em `INICIO.bento` (CSS aplica caixa alta). *(Redesign)*
+
+### 1.1 Textos auxiliares de interface (`js/config/copy.js → SISTEMA`)
+
+Rótulos operacionais e falhas técnicas que **não estão no PDF** mas o portal precisa exibir. Propostas iniciais aplicadas no namespace `SISTEMA` — pendentes de revisão pela equipe de produto.
+
+- [x] `carregando` → "Carregando..."
+- [x] `naoFoiPossivelCarregar` → "Não foi possível carregar. Tente de novo em alguns instantes."
+- [x] `naoFoiPossivelSalvar`, `naoFoiPossivelPublicar`, `naoFoiPossivelDesativar`, `naoFoiPossivelAtualizar` → "Não foi possível {ação}. Tente de novo."
+- [x] `naoFoiPossivelAbrirDetalhe` → "Não foi possível abrir este item. Tente de novo."
+- [x] `naoFoiPossivelGerarIcs` → "Não foi possível criar o arquivo de calendário. Tente de novo."
+- [x] `campoObrigatorio` → "Este campo é obrigatório."
+- [x] `cancelar` / `editar` / `desativar` / `ativar` / `reativar` → rótulo direto.
+- [x] `selecioneOpcao` → "Selecione uma opção".
+- [x] `nenhumItem` → "Nada por aqui ainda."
+- [x] `voltarPara(destino)` → `Voltar para ${destino}`.
+- [x] `acoes` / `statusAtivo` / `statusInativo` / `statusDesativado` → "Ações" / "Ativo" / "Inativo" / "Desativado".
+- [x] `mensagemErro(err)` converte `code` dos serviços em copy do PDF; fallback cai em texto `SISTEMA.*` (já implementado).
+
+## 2. Ativos faltantes
+
+- [ ] **Ícone da FAJ Empreendimentos em alta resolução (SVG de preferência)** — para favicon e ícones PWA (192, 512, maskable). Hoje usaremos recorte das logos PNG existentes como provisório.
+- [ ] **Logos das três linhas** (FAJ Invest, FAJ Level, FAJ Realiza) — para selos nos cards e filtros, se o design pedir. Hoje usamos chip de texto com cor por linha.
+- [ ] **Manual de marca da FAJ** (cores secundárias, tipografia complementar, voz) — para alinhar tokens e tom.
+- [ ] **Fotos de obra e capas reais dos empreendimentos** — hoje usamos SVG gradientes placeholder.
+
+## 3. Decisões do produto a confirmar
+
+- [ ] **Contato da equipe comercial em "Meu perfil"** — nome do gestor, WhatsApp, e-mail (citado no PDF como pendência).
+- [ ] **Jurídico** — aviso de privacidade e termos de uso são rascunhos no PDF, precisam de validação.
+- [ ] **Backend** — endpoint e stream de download, integração com Drive, login, permissões reais, notificações, e-mails.
+- [ ] **Confirmar `.ics` no cliente** — o PDF deixa como "se o desenvolvimento permitir". Nossa decisão: **vamos fazer no navegador** (sem backend). Precisa de validação pela equipe.
+- [ ] **Tablet (768–1023px)** — proposta: sidebar colapsada (ícones) à esquerda; sem bottom-nav. Precisa de alinhamento com designer.
+- [ ] **Categorias de materiais criadas pelo painel** — o PDF cita as 5 iniciais e menciona que o painel pode criar outras; precisamos de regra de nomes/unicidade/slug.
+
+## 4. Melhorias futuras
+
+- [ ] **Service Worker e offline real** — intencionalmente fora da v1 para evitar problemas de cache durante o desenvolvimento.
+- [ ] **Push notifications** — opcional, depende do backend.
+- [ ] **Módulos v2** — Galeria, Premiações, Eventos. Menus e permissões já aceitam, sem refactor.
+- [ ] **Testes automatizados** — nenhum plano na v1. Validação é manual.
+- [ ] **i18n** — toda copy centralizada em `js/config/copy.js` facilita tradução futura.
+
+## 5. Débitos técnicos conhecidos
+
+- [ ] Arquivo auxiliar `docs/_pdf_source.txt` (extração da copy do PDF) pode ser removido ao final da Fase 10.
+- [ ] **Ícone PWA provisório** (`assets/brand/icon.svg`) é um monograma simples. Trocar por SVG oficial em alta resolução quando disponível.
+- [ ] **Converter Just Sans para .woff2** para reduzir peso (ver decisão 2 do briefing — aceita ficar com .ttf na v1).
+
+## 6. Estado atual (Fase 10 concluída — frontend v1 finalizado)
+
+Todas as 10 fases + redesign foram concluídas. Frontend pronto pra ser ligado ao backend.
+
+**Fase 1 — Fundação**
+Tokens, dois temas completos, componentes base, app shell responsivo, roteador com guardas, store observável, modo dev com painel flutuante.
+
+**Fase 2 — Mocks e serviços**
+14 entidades em `mock/*`. Serviços de leitura/escrita com regras de visibilidade centralizadas em `services/_scope.js`. Simulação de download com Blob real.
+
+**Fase 3 — Autenticação**
+Login, Redefinir senha, Criar nova senha. Layout de auth dividido no desktop. `auth.js` com 6 credenciais mock. Sessão em sessionStorage.
+
+**Fase 4 — Início + Notificações**
+4 blocos no Início com skeleton loading. Notificações em tela cheia (mobile) ou dropdown (desktop). 8 modelos cobertos.
+
+**Fase 5 — Produtos + Página do empreendimento**
+Lista com busca em tempo real, filtros de linha (somem com 1 linha), card com selo "Atualizado". Página do empreendimento com hero, âncoras sticky, Sobre/Obra/Materiais, download real por Blob.
+
+**Fase 6 — Comunicados + Agenda + Meu perfil**
+Comunicados com filtros + "Só não lidos", críticos com "Li e entendi". Agenda com lista agrupada + calendário mensal desktop + `.ics` no cliente. Meu perfil com seletor de tema e logout.
+
+**Fase 7 — Painel de gestão**
+7 módulos CRUD: Empreendimentos, Materiais (com campo condicional "Mês de referência"), Comunicados, Agenda (validação de treinamento), Imobiliárias e corretores (2 abas), Equipe e permissões (matriz módulo × permissão). Confirmação acessível com foco preso para desativações.
+
+**Fase 8 — Uso do portal**
+Indicadores grandes (um card primário destacado), gráficos de barra CSS puros, 6 blocos em grid 2 col. Filtros por período/imobiliária/linha/empreendimento.
+
+**Fase 9 — Avisos globais e PWA**
+Aviso "Adicionar à tela inicial" (só mobile não-standalone não-dispensado), aviso de privacidade no primeiro acesso, banner offline em pílula flutuante, 404 refinado, interceptador de `SESSAO_EXPIRADA` que faz logout e redireciona. `manifest.json` pronto.
+
+**Fase 10 — Revisão final**
+Copy conferida contra o PDF (nenhuma divergência). `BACKEND.md` finalizado com checklist de integração por tela e exemplos JSON de request/response. `DESIGN-SYSTEM.md` atualizado com os tokens do redesign.
+
+**Redesign visual aplicado**
+Linguagem de SaaS premium: sidebar flutuante, topbar com blur + avatar+nome, bottom-nav em pílula flutuante, cards com raio 28px e sombras azuladas em camadas, botões pílula, login dividido no desktop. Vitrine viva em `#/dev/design-system`.
+
+## 7. Próximos passos (versão com backend)
+
+1. Time de backend implementa os endpoints descritos em `BACKEND.md` seções 3 e 10.
+2. Integração com Google Drive conforme seção 6 (conta de serviço + endpoint de stream).
+3. Em `js/config/constants.js`, trocar `USE_MOCK = false` e ajustar `API_BASE`.
+4. Validar o checklist de integração por tela.
+5. Resolver pendências de produto (seção 3 deste documento) antes do go-live.
+6. Opcional pós-v1: service worker, push notifications, módulos Galeria/Premiações/Eventos.
+
+## 7. Estrutura do projeto (reorganizada)
+
+Todo o código e documentação vivem em `portal_faj_corretores/docs/`. A pasta `portal_faj_corretores/` só contém `docs/`. Veja CLAUDE.md para a árvore completa.

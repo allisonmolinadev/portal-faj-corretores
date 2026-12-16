@@ -1,0 +1,100 @@
+.card {
+  background: var(--color-surface-1);
+  background-image: var(--surface-highlight);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+  transition:
+    transform var(--duration-base) var(--ease-out),
+    box-shadow var(--duration-base) var(--ease-out);
+}
+.card:hover { transform: translateY(-2px); box-shadow: var(--shadow-lg); }
+
+.card-body { padding: var(--space-6); }
+
+.card-title { font-size: var(--text-lg); font-weight: var(--weight-bold); letter-spacing: var(--tracking-tight); line-height: var(--leading-tight); }
+.card-sub { color: var(--color-text-muted); font-size: var(--text-sm); }
+
+/* Card com imagem de capa (empreendimento) */
+.card-media {
+  position: relative;
+  display: block;
+  color: inherit;
+  background: var(--color-surface-2);
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  isolation: isolate;
+  min-height: 280px;
+  box-shadow: var(--shadow-md);
+  transition: transform var(--duration-base) var(--ease-out), box-shadow var(--duration-base) var(--ease-out);
+}
+
+.card-media::after {
+  content: "";
+  position: absolute; inset: 0;
+  background: var(--card-image-gradient);
+  z-index: 1;
+  pointer-events: none;
+}
+
+.card-media img,
+.card-media .card-cover {
+  position: absolute;
+  inset: 0;
+  width: 100%; height: 100%;
+  object-fit: cover;
+  transition: transform var(--duration-slow) var(--ease-out);
+  z-index: 0;
+}
+
+.card-media .card-cover { background-size: cover; background-position: center; }
+
+.card-media .card-media-body {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: 280px;
+  padding: var(--space-6);
+  color: #fff;
+  gap: var(--space-2);
+}
+
+.card-media .card-media-title { font-size: var(--text-lg); font-weight: var(--weight-bold); line-height: 1.18; letter-spacing: var(--tracking-tight); }
+.card-media .card-media-meta  { font-size: var(--text-sm); color: rgba(255,255,255,0.88); }
+.card-media .card-media-cta {
+  margin-top: var(--space-2);
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+  color: #fff;
+  background: rgba(255,255,255,0.14);
+  padding: 6px 12px;
+  border-radius: var(--radius-pill);
+  align-self: flex-start;
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+
+.card-media .card-media-tag {
+  position: absolute;
+  top: var(--space-4);
+  left: var(--space-4);
+  z-index: 3;
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  background: rgba(255,255,255,0.18);
+  color: #fff;
+}
+
+@media (hover: hover) {
+  .card-media:hover img,
+  .card-media:hover .card-cover { transform: scale(1.06); }
+  .card-media:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); }
+}
+
+.card-media:active { transform: scale(0.98); }

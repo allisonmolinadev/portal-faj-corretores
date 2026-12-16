@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <title>Portal FAJ Corretores</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="description" content="Materiais, comunicados e agenda da FAJ, sempre atualizados, num só lugar." />
+  <meta name="theme-color" 1content="#f4f6fb" />
+  <meta name="color-scheme" content="light dark" />
+
+  <!-- PWA leve -->
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="assets/brand/icon.svg" />
+  <link rel="apple-touch-icon" href="assets/brand/icon.svg" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="FAJ Corretores" />
+
+  <!-- Anti-flicker: aplica o tema salvo (ou preferência do sistema) antes de qualquer pintura -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("faj.theme");
+        var pref = saved === "light" || saved === "dark" ? saved : "light";
+        document.documentElement.setAttribute("data-theme", pref);
+        var meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.setAttribute("content", pref === "dark" ? "#040b24" : "#f4f6fb");
+      } catch (e) {}
+    })();
+  </script>
+
+  <link rel="stylesheet" href="css/main.css" />
+</head>
+<body>
+  <div id="root">
+    <!-- Esqueleto inicial (removido pelo bootstrap do JS) -->
+    <div style="display:grid;place-items:center;min-height:100dvh;color:var(--color-text-subtle);font-family:system-ui;">
+      Carregando…
+    </div>
+  </div>
+
+  <!-- Erros visíveis durante o desenvolvimento -->
+  <pre id="boot-error" style="display:none;position:fixed;inset:0;margin:0;padding:24px;overflow:auto;background:#1a0b1b;color:#ffd6d6;font:12px/1.5 Menlo,Consolas,monospace;white-space:pre-wrap;z-index:999999;"></pre>
+  <script>
+    (function(){
+      var box = document.getElementById("boot-error");
+      function show(label, data) {
+        box.style.display = "block";
+        box.textContent += "[" + label + "] " + data + "\n\n";
+      }
+      window.addEventListener("error", function(e){
+        show("error", (e.error && (e.error.stack || e.error.message)) || e.message || String(e));
+      });
+      window.addEventListener("unhandledrejection", function(e){
+        var r = e.reason;
+        show("unhandledrejection", (r && (r.stack || r.message)) || (typeof r === "object" ? JSON.stringify(r) : String(r)));
+      });
+    })();
+  </script>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
