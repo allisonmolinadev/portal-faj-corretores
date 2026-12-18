@@ -49,6 +49,7 @@ Rótulos operacionais e falhas técnicas que **não estão no PDF** mas o portal
 - [ ] Enviar materiais e dados completos dos 6 novos empreendimentos (capas já aplicadas).
 - [ ] **Capas a conferir** — Mazocato: a imagem "Angulo 2 - Humanizado" está na pasta do Mazocato, mas o "Angulo 1" aparece também na pasta da Morada do Sol. Bari: a pasta de panfleto tem renders internos com nome "FAJ_Padova_...".
 - [ ] **Books e 3D reais** — na prévia, book e 3D mostram os nomes reais dos arquivos do servidor (download simulado). Regra do Marketing: usar sempre o PDF mais leve. Confirmar a versão oficial do book de Vernazza (v1 ou v1.1), Treviso (v2.0 compactado ou 2026 v1), Cremona e Marsala. Sem book: Padova, Piavon e SoHo Smart (só ficha técnica prévia). Mapa completo fora do repositório: `01 - SISTEMAS/Mapa de materiais - Portal FAJ Corretores.csv`.
+- [ ] **Texto "Sobre" dos empreendimentos** — 19 empreendimentos estão com lorem ipsum provisório (`SOBRE_PROVISORIO` em `js/mock/empreendimentos.js`). Só o SoHo Smart tem texto do Marketing. Enviar a descrição de cada um.
 - [ ] **Onde exibir tipo e unidades** — os campos `tipo` e `unidades` já estão nos dados, mas o PDF não prevê onde aparecem.
 - [ ] **Comunicado de exemplo `com-05`** fala de peças novas do Residencial Nápoles, que agora não tem materiais. Revisar ou remover.
 - [ ] **Categorias de materiais criadas pelo painel** — o PDF cita as 5 iniciais e menciona que o painel pode criar outras; precisamos de regra de nomes/unicidade/slug.
