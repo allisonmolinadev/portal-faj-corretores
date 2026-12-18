@@ -17,6 +17,14 @@ export const TODAY_OVERRIDE = "2026-11-06T12:00:00-03:00";
 
 /** Situação comercial do empreendimento: ordem de exibição em Produtos e no Início (sem situação vem depois). */
 export const SITUACOES_EMPREENDIMENTO = ["lancamento", "pre_lancamento"];
+/** Todas as situações possíveis (em_obras só aparece no bloco de obra, sem selo). */
+export const SITUACOES_TODAS = ["lancamento", "pre_lancamento", "em_obras"];
+
+/** Tipos de produto, na ordem dos chips do filtro em Produtos. */
+export const TIPOS_EMPREENDIMENTO = ["casa", "apartamento", "loteamento", "studio", "sala_comercial"];
+
+/** Etapas da obra, na ordem de exibição. */
+export const ETAPAS_OBRA = ["infraestrutura", "fundacao", "estrutura", "acabamento"];
 
 /** Janela em dias dos selos "Novo" e "Atualizado". */
 export const WINDOW_NOVIDADE_DIAS = 7;

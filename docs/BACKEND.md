@@ -63,17 +63,44 @@ Campos são os mínimos. Backend pode adicionar `createdAt`, `updatedAt`, soft-d
 | `id` | string | sim | |
 | `nome` | string | sim | |
 | `linhaId` | string | sim | FK → Linha |
-| `situacao` | `"lancamento" | "pre_lancamento" | null` | não | Selo no card e na página. Ordem de exibição: lançamento, pré-lançamento, demais |
-| `tipo` | string | não | Ex.: "Apartamento", "Casa", "Studio". Ainda não exibido na tela |
+| `situacao` | `"lancamento" \| "pre_lancamento" \| "em_obras" \| null` | não | Lançamento e pré-lançamento: selo no card e na página (ordem: lançamento, pré-lançamento, demais). "em_obras": sem selo, aparece em "Andamento atual" no bloco de obra |
+| `tipo` | `"casa" \| "apartamento" \| "loteamento" \| "studio" \| "sala_comercial"` \| null | não | Usado no filtro por tipo em Produtos |
 | `unidades` | number | não | Total de unidades. Ainda não exibido na tela |
 | `bairro` | string | não | Vazio = a tela mostra só a cidade |
 | `cidade`, `uf` | string | sim | |
 | `sobre` | string | não | Texto livre |
-| `etapaAtual` | string | não | Ex.: "Alvenaria do 12º pavimento" |
+| `obra` | objeto \| `null` | não | Status da obra (ver 2.2.1). `null` = sem dados; o card não aparece |
 | `previsaoEntrega` | string (date) `YYYY-MM-DD` | não | |
 | `status` | `"ativo" | "inativo"` | sim | Inativos não aparecem para corretores |
 | `capa` | string (url) | sim | |
 | `updatedAt` | ISO datetime | sim | Base para detectar "Atualizado" |
+
+Filtro por tipo em Produtos: `GET /empreendimentos?tipo=<casa|apartamento|loteamento|studio|sala_comercial>` (os 5 chips são fixos no front, nessa ordem, mesmo sem empreendimento no tipo).
+
+Filtro por cidade em Produtos: `GET /empreendimentos?cidade=<Cidade|UF>` e `GET /empreendimentos/cidades` → `[{ id: "São José do Rio Preto|SP", cidade, uf, total }]`, só com empreendimentos visíveis para a sessão, ordenado por `total` desc e nome.
+
+#### 2.2.1 Status da obra (`Empreendimento.obra`)
+
+| Campo | Tipo | Notas |
+|-------|------|-------|
+| `etapas.infraestrutura` | number \| null | 0 a 100, até 2 casas decimais |
+| `etapas.fundacao` | number \| null | idem |
+| `etapas.estrutura` | number \| null | idem |
+| `etapas.acabamento` | number \| null | idem |
+| `avancoGeral` | number \| null | 0 a 100. Informado pela engenharia (não é a média das etapas). `null` esconde a linha de avanço geral |
+| `atualizadoEm` | string (date) `YYYY-MM-DD` \| null | Exibido como "Atualizado em [Data]" abaixo do card |
+
+Ordem fixa das etapas: infraestrutura, fundação, estrutura, acabamento. Etapa `null` não aparece no card.
+Empreendimentos com `situacao` "lancamento" ou "pre_lancamento" não mostram o bloco, mesmo com dados. Com "em_obras", o bloco mostra "Andamento atual: Em obras".
+Validação no servidor: rejeitar valores fora de 0–100 ou com mais de 2 casas decimais (`VALIDACAO`).
+
+```json
+"obra": {
+  "etapas": { "infraestrutura": 32.08, "fundacao": 90, "estrutura": 32.1, "acabamento": 0.7 },
+  "avancoGeral": 28.1,
+  "atualizadoEm": "2026-12-15"
+}
+```
 
 ### 2.3 CategoriaMaterial
 
@@ -550,8 +577,12 @@ POST /api/auth/login
     "cidade": "Goiânia",
     "uf": "GO",
     "sobre": "Apartamentos de 2 e 3 quartos...",
-    "etapaAtual": "Alvenaria do 12º pavimento",
     "previsaoEntrega": "2027-09-30",
+    "obra": {
+      "etapas": { "infraestrutura": 100, "fundacao": 100, "estrutura": 64.5, "acabamento": 0 },
+      "avancoGeral": 58.2,
+      "atualizadoEm": "2026-10-31"
+    },
     "status": "ativo",
     "capa": "https://cdn.faj.com.br/empreendimentos/aurora.jpg",
     "updatedAt": "2026-11-02T10:30:00-03:00"

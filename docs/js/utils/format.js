@@ -22,6 +22,9 @@ export function today() {
 function toDate(input) {
   if (input instanceof Date) return input;
   if (typeof input === "number") return new Date(input);
+  // "YYYY-MM-DD" sem hora: data local (o padrão do JS seria UTC e mostraria o dia anterior).
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(input));
+  if (m) return new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
   return new Date(input);
 }
 
@@ -56,6 +59,12 @@ export function diffDays(input) {
 }
 
 /** Pega o primeiro nome (para a saudação). */
+const percent2 = new Intl.NumberFormat("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+/** 32.08 → "32,08%" */
+export function formatPercent(value) {
+  return `${percent2.format(Number(value) || 0)}%`;
+}
+
 /** "Bairro, cidade" ou só a cidade quando o bairro está vazio. */
 export function formatLocal(bairro, cidade) {
   return [bairro, cidade].filter(Boolean).join(", ");

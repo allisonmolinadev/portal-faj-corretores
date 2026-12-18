@@ -33,7 +33,7 @@ export const IMOBILIARIAS = [
     nome: "Casa & Cia Negócios",
     gestorComercialId: "mb-11",
     linhas: ["invest"],
-    produtosEspecificos: ["emp-03", "emp-05"],
+    produtosEspecificos: ["emp-03", "emp-01"],
     createdAt: "2026-05-02T10:00:00-03:00",
     status: "ativo",
   },

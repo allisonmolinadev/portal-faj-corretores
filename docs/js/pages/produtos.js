@@ -25,6 +25,8 @@ export function renderProdutos() {
   );
 
   const filtros = el("div", { class: "chip-row produtos-filtros", role: "tablist", "aria-label": "Filtro por linha" });
+  const filtrosTipo = el("div", { class: "chip-row produtos-filtros produtos-filtros-tipo", role: "group", "aria-label": "Filtro por tipo", hidden: true });
+  const filtrosCidade = el("div", { class: "chip-row produtos-filtros produtos-filtros-cidade", role: "group", "aria-label": "Filtro por cidade", hidden: true });
 
   const grid = el("div", { class: "produtos-grid" }, ...skeletons(4));
 
@@ -35,13 +37,13 @@ export function renderProdutos() {
       el("h1", { class: "page-title" }, PRODUTOS.titulo),
       el("p", { class: "page-sub" }, PRODUTOS.subtitulo(imobNome)),
     ),
-    el("div", { class: "produtos-controles" }, busca, filtros),
+    el("div", { class: "produtos-controles" }, busca, filtros, filtrosTipo, filtrosCidade),
     contador,
     grid,
   );
 
   // Estado local da tela.
-  const state = { linha: "todos", busca: "", idsAtualizados: new Set(), emps: [] };
+  const state = { linha: "todos", cidade: "todas", tipo: "todos", busca: "", idsAtualizados: new Set(), emps: [] };
   let seq = 0; // evita race de buscas simultâneas
 
   async function loadLinhas() {
@@ -69,6 +71,44 @@ export function renderProdutos() {
     } catch { filtros.hidden = true; }
   }
 
+  async function loadTipos() {
+    try {
+      const tipos = await empreendimentosSvc.tiposDisponiveis();
+      montarChips(filtrosTipo, "tipo", [
+        ["todos", PRODUTOS.filtroTipo.todos],
+        ...tipos.map((t) => [t, PRODUTOS.filtroTipo[t]]),
+      ]);
+    } catch { filtrosTipo.hidden = true; }
+  }
+
+  /** Grupo de chips de escolha única que grava em state[chave]. */
+  function montarChips(grupo, chave, opcoes) {
+    grupo.replaceChildren(...opcoes.map(([id, nome], i) => el("button",
+      { type: "button", class: "chip", "aria-pressed": i === 0 ? "true" : "false", dataset: { valor: id } }, nome)));
+    grupo.hidden = false;
+    grupo.addEventListener("click", (e) => {
+      const alvo = e.target.closest(".chip");
+      if (!alvo) return;
+      state[chave] = alvo.dataset.valor;
+      [...grupo.querySelectorAll(".chip")].forEach((c) => {
+        c.setAttribute("aria-pressed", c.dataset.valor === state[chave] ? "true" : "false");
+      });
+      refresh();
+    });
+  }
+
+  async function loadCidades() {
+    try {
+      const cidades = await empreendimentosSvc.cidadesDisponiveis();
+      // Mesma regra das linhas: com 1 cidade só, o filtro some.
+      if (cidades.length <= 1) return;
+      montarChips(filtrosCidade, "cidade", [
+        ["todas", PRODUTOS.filtroCidade.todas],
+        ...cidades.map((c) => [c.id, PRODUTOS.filtroCidade.rotulo(c.cidade, c.uf)]),
+      ]);
+    } catch { filtrosCidade.hidden = true; }
+  }
+
   async function prefetchAtualizados() {
     try {
       const ids = await materiaisSvc.empreendimentosComAtualizacaoRecente();
@@ -81,7 +121,7 @@ export function renderProdutos() {
     grid.replaceChildren(...skeletons(4));
     contador.textContent = "";
     try {
-      const emps = await empreendimentosSvc.listar({ linha: state.linha, busca: state.busca });
+      const emps = await empreendimentosSvc.listar({ linha: state.linha, cidade: state.cidade, tipo: state.tipo, busca: state.busca });
       if (my !== seq) return;
       state.emps = emps;
       renderGrid();
@@ -93,7 +133,8 @@ export function renderProdutos() {
 
   function renderGrid() {
     if (state.emps.length === 0) {
-      const msg = state.busca ? PRODUTOS.buscaVazia : PRODUTOS.vazio;
+      const filtrando = state.linha !== "todos" || state.cidade !== "todas" || state.tipo !== "todos";
+      const msg = state.busca ? PRODUTOS.buscaVazia : filtrando ? PRODUTOS.filtroSemResultado : PRODUTOS.vazio;
       grid.replaceChildren(estadoVazio(msg));
       contador.textContent = "";
       return;
@@ -119,7 +160,7 @@ export function renderProdutos() {
 
   // Carregamento inicial em paralelo.
   (async () => {
-    await Promise.all([loadLinhas(), prefetchAtualizados()]);
+    await Promise.all([loadLinhas(), loadTipos(), loadCidades(), prefetchAtualizados()]);
     refresh();
   })();
 

@@ -17,6 +17,7 @@
 @import "components/prompt.css";
 @import "components/file-list.css";
 @import "components/file-preview.css";
+@import "components/status-obra.css";
 
 @import "layout/app-shell.css";
 @import "layout/topbar.css";

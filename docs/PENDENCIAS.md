@@ -23,6 +23,13 @@ Rótulos operacionais e falhas técnicas que **não estão no PDF** mas o portal
 - [x] `naoFoiPossivelAbrirDetalhe` → "Não foi possível abrir este item. Tente de novo."
 - [x] `naoFoiPossivelGerarIcs` → "Não foi possível criar o arquivo de calendário. Tente de novo."
 - [x] `campoObrigatorio` → "Este campo é obrigatório."
+- [ ] `PRODUTOS.filtroCidade` → chip "Todas as cidades" e rótulo "[Cidade] - [UF]" (filtro por cidade em Produtos, pedido em 18/12/2026; fora do PDF).
+- [ ] `PRODUTOS.filtroTipo` → "Todos os tipos", "Casas", "Apartamento", "Loteamento", "Studios", "Salas comerciais" (pedido em 18/12/2026; fora do PDF). Confirmar singular/plural: "Apartamento" e "Loteamento" vieram no singular.
+- [ ] `PRODUTOS.filtroSemResultado` → "Nenhum empreendimento com esses filtros." (combinação de filtros sem resultado; fora do PDF).
+- [x] **Correções do Marketing (18/12/2026):** Treviso em Bady Bassitt; Vernazza em Catanduva (bairros de exemplo removidos); Cremona, Marsala, Carrara e Padova passaram para FAJ Realiza.
+- [ ] **FAJ Level:** a linha voltou aos cadastros, mas nenhum empreendimento está nela ainda. Informar quais são.
+- [ ] **Tipo de produto faltando** em 13 empreendimentos (só Nápoles, Pádua, Bari, Mazocato, Morada do Sol, SoHo Smart e Vilaparecis têm). Sem tipo, o empreendimento só aparece em "Todos os tipos". Vilaparecis ficou como loteamento pelo próprio nome.
+- [ ] `percentualInvalido` → "Use um número de 0 a 100, com até duas casas decimais." (painel, campos do status da obra).
 - [x] `cancelar` / `editar` / `desativar` / `ativar` / `reativar` → rótulo direto.
 - [x] `selecioneOpcao` → "Selecione uma opção".
 - [x] `nenhumItem` → "Nada por aqui ainda."
@@ -50,6 +57,13 @@ Rótulos operacionais e falhas técnicas que **não estão no PDF** mas o portal
 - [ ] **Capas a conferir** — Mazocato: a imagem "Angulo 2 - Humanizado" está na pasta do Mazocato, mas o "Angulo 1" aparece também na pasta da Morada do Sol. Bari: a pasta de panfleto tem renders internos com nome "FAJ_Padova_...".
 - [ ] **Books e 3D reais** — na prévia, book e 3D mostram os nomes reais dos arquivos do servidor (download simulado). Regra do Marketing: usar sempre o PDF mais leve. Confirmar a versão oficial do book de Vernazza (v1 ou v1.1), Treviso (v2.0 compactado ou 2026 v1), Cremona e Marsala. Sem book: Padova, Piavon e SoHo Smart (só ficha técnica prévia). Mapa completo fora do repositório: `01 - SISTEMAS/Mapa de materiais - Portal FAJ Corretores.csv`.
 - [ ] **Texto "Sobre" dos empreendimentos** — 19 empreendimentos estão com lorem ipsum provisório (`SOBRE_PROVISORIO` em `js/mock/empreendimentos.js`). Só o SoHo Smart tem texto do Marketing. Enviar a descrição de cada um.
+- [ ] **Status da obra** — novo card com 4 etapas (Infraestrutura, Fundação, Estrutura, Acabamento) e avanço geral, pedido em 18/12/2026; ainda não está no PDF. Atualizar o PDF.
+  - Título: o pedido trazia "Status da Obra"; aplicado "Status da obra" pela regra de só a primeira letra maiúscula. Confirmar.
+  - Novo visual (18/12/2026): barra geral + "Andamento atual" + boxes com círculo. Textos fora do PDF: "Andamento atual:", a situação "Em obras" (nova situação `em_obras`, sem selo nos cards) e o rótulo "Situação" no painel.
+  - Raio dos boxes: o pedido falava em cerca de 16px; não há token de 16px, usado `--radius-sm` (14px).
+  - O PDF não prevê estado vazio para a obra. Hoje, sem dados (ou em lançamento/pré-lançamento), o card simplesmente não aparece.
+  - O campo "Etapa atual da obra" (texto livre) saiu dos dados, do painel e dos cards. Atualizar o PDF (seções Obra e Painel → Empreendimentos).
+  - Nenhum empreendimento real tem dados de obra. Teste visual: "Empreendimento de teste (modo dev)", só com `?dev=1`.
 - [ ] **Onde exibir tipo e unidades** — os campos `tipo` e `unidades` já estão nos dados, mas o PDF não prevê onde aparecem.
 - [ ] **Comunicado de exemplo `com-05`** fala de peças novas do Residencial Nápoles, que agora não tem materiais. Revisar ou remover.
 - [ ] **Categorias de materiais criadas pelo painel** — o PDF cita as 5 iniciais e menciona que o painel pode criar outras; precisamos de regra de nomes/unicidade/slug.

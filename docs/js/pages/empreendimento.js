@@ -5,6 +5,7 @@ import { icon } from "../ui/icons.js";
 import { EMPREENDIMENTO, PRODUTOS, SELOS, ERROS, SISTEMA, mensagemErro } from "../config/copy.js";
 import { ERROR_CODES } from "../config/constants.js";
 import { formatDate, formatMonthYear, formatLocal } from "../utils/format.js";
+import { statusObraBloco, temDadosObra } from "../ui/status-obra.js";
 import { nomeLinha } from "../mock/linhas.js";
 import { showError, showSuccess } from "../ui/toast.js";
 import { renderNotFound } from "./not-found.js";
@@ -103,12 +104,6 @@ function sobreSection(emp) {
 
 async function obraSection(emp) {
   const grid = el("div", { class: "emp-obra-grid" },
-    emp.etapaAtual
-      ? el("div", { class: "emp-obra-field" },
-          el("span", { class: "emp-obra-label" }, EMPREENDIMENTO.etapaAtual),
-          el("span", { class: "emp-obra-valor" }, emp.etapaAtual),
-        )
-      : null,
     emp.previsaoEntrega
       ? el("div", { class: "emp-obra-field" },
           el("span", { class: "emp-obra-label" }, EMPREENDIMENTO.previsaoEntrega),
@@ -117,7 +112,16 @@ async function obraSection(emp) {
       : null,
   );
 
-  const atualizado = el("p", { class: "emp-obra-atualizado" }, EMPREENDIMENTO.atualizadoEm(formatDate(emp.updatedAt)));
+  // Lançamento e pré-lançamento não mostram andamento; sem dados, o card some.
+  const mostraStatus = !["lancamento", "pre_lancamento"].includes(emp.situacao) && temDadosObra(emp.obra);
+  const status = mostraStatus
+    ? el("div", { class: "emp-status-obra" },
+        statusObraBloco({ obra: emp.obra, situacao: emp.situacao }),
+        emp.obra.atualizadoEm
+          ? el("p", { class: "status-obra-atualizado" }, EMPREENDIMENTO.atualizadoEm(formatDate(emp.obra.atualizadoEm)))
+          : null,
+      )
+    : null;
 
   const fotosWrap = el("div", { class: "emp-fotos" });
   try {
@@ -133,8 +137,8 @@ async function obraSection(emp) {
 
   return el("section", { id: "sec-obra", class: "emp-section emp-obra" },
     el("h2", { class: "emp-section-titulo" }, EMPREENDIMENTO.tituloObra),
-    grid,
-    atualizado,
+    emp.previsaoEntrega ? grid : null,
+    status,
     fotosWrap,
   );
 }

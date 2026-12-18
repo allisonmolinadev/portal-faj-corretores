@@ -139,6 +139,9 @@
 
   /* Sombras em camadas, azuladas */
   --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+  /* Boxes das etapas da obra: borda no escuro, sombra no claro */
+  --obra-box-border: var(--color-border-strong);
+  --obra-box-shadow: none;
   --shadow-md:
     0 2px 4px rgba(0, 0, 0, 0.30),
     0 16px 32px -8px rgba(0, 0, 0, 0.45);
@@ -199,6 +202,8 @@
 
   /* Sombras sutis azuladas em camadas */
   --shadow-sm: 0 1px 2px rgba(4, 11, 36, 0.04);
+  --obra-box-border: transparent;
+  --obra-box-shadow: 0 1px 2px rgba(4, 11, 36, 0.04), 0 6px 18px rgba(4, 11, 36, 0.06);
   --shadow-md:
     0 1px 2px rgba(4, 11, 36, 0.04),
     0 8px 24px rgba(4, 11, 36, 0.06);

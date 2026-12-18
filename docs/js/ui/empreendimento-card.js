@@ -25,7 +25,6 @@ export function empreendimentoCard(emp, {
 
   const metaParts = [nomeLinha(emp.linhaId)];
   if (showLocation) metaParts.push(formatLocal(emp.bairro, emp.cidade));
-  if (emp.etapaAtual) metaParts.push(emp.etapaAtual);
   const metaText = metaParts.filter(Boolean).join(" · ");
 
   const body = el("div", { class: "card-media-body" },

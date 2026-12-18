@@ -8,7 +8,9 @@ import { dataTable } from "../../ui/data-table.js";
 import { field } from "../../ui/field.js";
 import { confirmDialog } from "../../ui/confirm-dialog.js";
 import { showError, showSuccess } from "../../ui/toast.js";
-import { GESTAO, SISTEMA, mensagemErro } from "../../config/copy.js";
+import { GESTAO, SISTEMA, EMPREENDIMENTO, SELOS, mensagemErro } from "../../config/copy.js";
+import { ETAPAS_OBRA } from "../../config/constants.js";
+import { progressBar, etapaBox } from "../../ui/status-obra.js";
 import { formatLocal } from "../../utils/format.js";
 import { getState } from "../../state/store.js";
 import { nomeLinha } from "../../mock/linhas.js";
@@ -142,12 +144,21 @@ function buildForm(initial, isEdit, id) {
   const nome = field({ label: C.nome, name: "nome", required: true, value: initial.nome || "" });
   const linha = selectField(C.linha, "linhaId", initial.linhaId, [
     { value: "invest",  label: "FAJ Invest" },
+    { value: "level",   label: "FAJ Level" },
     { value: "realiza", label: "FAJ Realiza" },
   ], true);
   const bairro = field({ label: C.bairroCidade, name: "bairro", value: `${initial.bairro || ""}${initial.cidade ? ", " + initial.cidade : ""}`, required: true, hint: "Ex.: Redentora, São José do Rio Preto" });
   const capa = field({ label: C.imagemCapa, name: "capa", value: initial.capa || "", hint: "URL da imagem ou data URI" });
   const sobre = textareaField(C.sobre, "sobre", initial.sobre || "");
-  const etapa = field({ label: C.etapa, name: "etapaAtual", value: initial.etapaAtual || "" });
+  const obraIni = initial.obra || {};
+  const situacao = selectField(C.situacao, "situacao", initial.situacao || "", [
+    { value: "lancamento", label: SELOS.lancamento },
+    { value: "pre_lancamento", label: SELOS.pre_lancamento },
+    { value: "em_obras", label: EMPREENDIMENTO.statusObra.situacoes.em_obras },
+  ], false);
+  const etapas = ETAPAS_OBRA.map((k) => ({ key: k, ...campoPercentual(EMPREENDIMENTO.statusObra.etapas[k], `obra-${k}`, obraIni.etapas?.[k], "anel") }));
+  const avanco = campoPercentual(C.avancoGeral, "obra-avanco", obraIni.avancoGeral, "barra");
+  const dataObra = field({ type: "date", label: C.dataObra, name: "obraAtualizadoEm", value: obraIni.atualizadoEm || "" });
   const previsao = field({ type: "date", label: C.previsao, name: "previsaoEntrega", value: initial.previsaoEntrega || "" });
   const status = selectField(C.status, "status", initial.status || "ativo", [
     { value: "ativo", label: "Ativo" },
@@ -165,8 +176,12 @@ function buildForm(initial, isEdit, id) {
       el("div", { class: "form-row-full" }, bairro.node),
       el("div", { class: "form-row-full" }, capa.node),
       el("div", { class: "form-row-full" }, sobre.node),
-      etapa.node,
+      situacao.node,
       previsao.node,
+      el("div", { class: "form-row-full" }, el("h2", { class: "obra-campos-titulo" }, C.obra)),
+      ...etapas.map((e) => el("div", { class: "form-row-full" }, e.node)),
+      el("div", { class: "form-row-full" }, avanco.node),
+      dataObra.node,
     ),
     el("div", { class: "form-actions" }, submit, cancel),
   );
@@ -176,6 +191,9 @@ function buildForm(initial, isEdit, id) {
     let valid = true;
     for (const f of [nome, linha, bairro, status]) {
       if (!f.getValue()) { f.setError(SISTEMA.campoObrigatorio); valid = false; } else f.clearError();
+    }
+    for (const f of [...etapas, avanco]) {
+      if (!f.isValid()) { f.setError(SISTEMA.percentualInvalido); valid = false; } else f.clearError();
     }
     if (!valid) return;
     submit.disabled = true;
@@ -189,7 +207,8 @@ function buildForm(initial, isEdit, id) {
         uf: "SP",
         capa: capa.getValue(),
         sobre: sobre.getValue(),
-        etapaAtual: etapa.getValue(),
+        situacao: situacao.getValue() || null,
+        obra: montarObra(etapas, avanco, dataObra.getValue()),
         previsaoEntrega: previsao.getValue() || null,
         status: status.getValue(),
       };
@@ -246,4 +265,44 @@ export function textareaField(label, name, value) {
     setError: (msg) => { node.setAttribute("data-invalid", "true"); errorNode.textContent = msg; errorNode.hidden = false; },
     clearError: () => { node.setAttribute("data-invalid", "false"); errorNode.hidden = true; },
   };
+}
+
+// ---------- status da obra ----------
+
+/** "32,08" ou "32.08" → 32.08; vazio → null; inválido → NaN. */
+function parsePercentual(txt) {
+  const t = String(txt || "").trim();
+  if (!t) return null;
+  if (!/^\d{1,3}([.,]\d{1,2})?$/.test(t)) return NaN;
+  const n = Number(t.replace(",", "."));
+  return n >= 0 && n <= 100 ? n : NaN;
+}
+
+/** Campo de percentual com a prévia da barra ao lado. */
+function campoPercentual(label, name, valor, previa) {
+  const inicial = typeof valor === "number" ? String(valor.toFixed(2)).replace(".", ",") : "";
+  const f = field({ label, name, value: inicial, inputmode: "decimal", placeholder: "0,00" });
+  const inicialNum = typeof valor === "number" ? valor : 0;
+  const prev = previa === "anel"
+    ? etapaBox(label, inicialNum, { animate: false })
+    : progressBar(inicialNum, label, { animate: false });
+  f.input.addEventListener("input", () => {
+    const n = parsePercentual(f.getValue());
+    prev.set(Number.isFinite(n) ? n : 0);
+    if (Number.isFinite(n) || n === null) f.clearError();
+  });
+  return {
+    ...f,
+    node: el("div", { class: "obra-campo" }, f.node, el("div", { class: previa === "anel" ? "obra-campo-previa" : "obra-campo-previa obra-campo-previa-barra", "aria-hidden": "true" }, prev)),
+    isValid: () => !Number.isNaN(parsePercentual(f.getValue())),
+    getNumber: () => parsePercentual(f.getValue()),
+  };
+}
+
+function montarObra(etapas, avanco, atualizadoEm) {
+  const valores = Object.fromEntries(etapas.map((e) => [e.key, e.getNumber()]));
+  const geral = avanco.getNumber();
+  const vazio = Object.values(valores).every((v) => v === null) && geral === null;
+  if (vazio) return null;
+  return { etapas: valores, avancoGeral: geral, atualizadoEm: atualizadoEm || null };
 }

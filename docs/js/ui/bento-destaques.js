@@ -72,7 +72,6 @@ function bentoEmpreendimento(emp, atualizado) {
 
   const meta = [];
   if (emp.cidade) meta.push(formatLocal(emp.bairro, emp.cidade));
-  if (emp.etapaAtual) meta.push(emp.etapaAtual);
 
   const body = el("div", { class: "bento-card-body" },
     el("span", { class: "bento-eyebrow" }, INICIO.bento.destaque),

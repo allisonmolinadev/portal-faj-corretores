@@ -14,6 +14,7 @@ import { imobiliarias, corretores, catalogos } from "../../services/gestao.js";
 
 const LINHAS_OPTS = [
   { value: "invest", label: "FAJ Invest" },
+  { value: "level", label: "FAJ Level" },
   { value: "realiza", label: "FAJ Realiza" },
 ];
 
