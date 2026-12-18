@@ -150,7 +150,11 @@
   /* Elevação interna para cards no dark (brilho sutil no topo) */
   --surface-highlight: linear-gradient(180deg, rgba(255,255,255,0.04), transparent 40%);
 
-  --card-image-gradient: linear-gradient(180deg, rgba(4, 11, 36, 0) 35%, rgba(4, 11, 36, 0.90) 100%);
+  --card-image-gradient: linear-gradient(180deg, rgba(4, 11, 36, 0.45) 0%, rgba(4, 11, 36, 0.10) 28%, rgba(4, 11, 36, 0.55) 55%, rgba(4, 11, 36, 0.94) 100%);
+  /* Sobre fotos: escurece o topo (selos) e a base (título) para manter contraste AA. */
+  --hero-image-gradient: linear-gradient(180deg, rgba(4, 11, 36, 0.40) 0%, rgba(4, 11, 36, 0.20) 35%, rgba(4, 11, 36, 0.92) 100%);
+  --media-tag-bg: rgba(4, 11, 36, 0.62);
+  --media-text-shadow: 0 1px 10px rgba(4, 11, 36, 0.55);
 }
 
 /* -------------- TEMA CLARO (padrão) -------------- */
@@ -205,5 +209,9 @@
 
   --surface-highlight: none;
 
-  --card-image-gradient: linear-gradient(180deg, rgba(4, 11, 36, 0) 35%, rgba(4, 11, 36, 0.80) 100%);
+  --card-image-gradient: linear-gradient(180deg, rgba(4, 11, 36, 0.45) 0%, rgba(4, 11, 36, 0.10) 28%, rgba(4, 11, 36, 0.55) 55%, rgba(4, 11, 36, 0.94) 100%);
+  /* Sobre fotos: escurece o topo (selos) e a base (título) para manter contraste AA. */
+  --hero-image-gradient: linear-gradient(180deg, rgba(4, 11, 36, 0.40) 0%, rgba(4, 11, 36, 0.20) 35%, rgba(4, 11, 36, 0.92) 100%);
+  --media-tag-bg: rgba(4, 11, 36, 0.62);
+  --media-text-shadow: 0 1px 10px rgba(4, 11, 36, 0.55);
 }

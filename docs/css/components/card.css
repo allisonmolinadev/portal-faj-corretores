@@ -60,6 +60,7 @@
   padding: var(--space-6);
   color: #fff;
   gap: var(--space-2);
+  text-shadow: var(--media-text-shadow);
 }
 
 .card-media .card-media-title { font-size: var(--text-lg); font-weight: var(--weight-bold); line-height: 1.18; letter-spacing: var(--tracking-tight); }
@@ -95,7 +96,7 @@
 .card-media .card-media-tag {
   -webkit-backdrop-filter: blur(6px);
   backdrop-filter: blur(6px);
-  background: rgba(255,255,255,0.18);
+  background: var(--media-tag-bg);
   color: #fff;
 }
 

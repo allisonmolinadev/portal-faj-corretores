@@ -10,6 +10,7 @@
 
 import { MATERIAIS } from "./materiais.js";
 import { FOTOS_OBRA } from "./fotos-obra.js";
+import { ARQUIVOS_REAIS } from "./arquivos-reais.js";
 
 const img = "image/jpeg";
 const png = "image/png";
@@ -114,6 +115,7 @@ export const ARQUIVOS_POR_PASTA = (() => {
   // Materiais com arquivo (pastas no Drive)
   for (const m of MATERIAIS) {
     if (!m.arquivo) continue;
+    if (ARQUIVOS_REAIS[m.id]) { map[m.id] = ARQUIVOS_REAIS[m.id]; continue; }
     const prefix = `a-${m.id}`;
     const empNome = nomeEmpreendimento(m.empreendimentoId);
     switch (m.categoriaId) {

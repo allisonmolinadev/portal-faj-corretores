@@ -1,6 +1,7 @@
 /**
  * Empreendimentos de exemplo.
- * Capas: data URI SVG com gradiente da cor da linha (sem ativos externos).
+ * Capas: assets/img/empreendimentos/<slug>.jpg (2400×1600, até ~500 KB), escolhidas
+ * pelo Marketing nos renders de Z:\01 - Estrutura NOVA\01 - Fotos - Imagens\FAJ Empreendimentos\3Ds Empreendimentos.
  * Status "inativo" testa a regra de visibilidade para corretores.
  *
  * Nomes reais dos empreendimentos da FAJ.
@@ -13,27 +14,6 @@
  * dessa lista estão preenchidos; o restante fica vazio até o Marketing enviar.
  * `situacao`: "lancamento" | "pre_lancamento" | null.
  */
-
-function capa(cor1, cor2, titulo) {
-  const svg = `<?xml version="1.0"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
-  <defs>
-    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="${cor1}"/>
-      <stop offset="1" stop-color="${cor2}"/>
-    </linearGradient>
-  </defs>
-  <rect width="800" height="600" fill="url(#g)"/>
-  <g opacity="0.14" fill="#ffffff">
-    <rect x="80"  y="340" width="120" height="200"/>
-    <rect x="220" y="260" width="140" height="280"/>
-    <rect x="380" y="200" width="180" height="340"/>
-    <rect x="580" y="300" width="140" height="240"/>
-  </g>
-  <text x="40" y="560" font-family="sans-serif" font-size="22" font-weight="700" fill="#ffffff" opacity="0.8">${titulo}</text>
-</svg>`;
-  return "data:image/svg+xml;utf8," + encodeURIComponent(svg);
-}
 
 export const EMPREENDIMENTOS = [
   {
@@ -48,7 +28,7 @@ export const EMPREENDIMENTOS = [
     previsaoEntrega: "2027-09-30",
     status: "ativo",
     updatedAt: "2026-11-02T10:30:00-03:00",
-    capa: capa("#047857", "#10b981", "SoHo Business"),
+    capa: "assets/img/empreendimentos/soho-business.jpg",
   },
   {
     id: "emp-02",
@@ -62,7 +42,7 @@ export const EMPREENDIMENTOS = [
     previsaoEntrega: "2028-03-31",
     status: "ativo",
     updatedAt: "2026-10-28T14:00:00-03:00",
-    capa: capa("#0f766e", "#14b8a6", "SoHo Square"),
+    capa: "assets/img/empreendimentos/soho-square.jpg",
   },
   {
     id: "emp-03",
@@ -76,7 +56,7 @@ export const EMPREENDIMENTOS = [
     previsaoEntrega: "2025-06-30",
     status: "ativo",
     updatedAt: "2026-11-05T09:00:00-03:00",
-    capa: capa("#b45309", "#f59e0b", "Vernazza"),
+    capa: "assets/img/empreendimentos/residencial-vernazza.jpg",
   },
   {
     id: "emp-04",
@@ -90,7 +70,7 @@ export const EMPREENDIMENTOS = [
     previsaoEntrega: "2027-12-20",
     status: "ativo",
     updatedAt: "2026-09-12T11:00:00-03:00",
-    capa: capa("#92400e", "#fbbf24", "Treviso"),
+    capa: "assets/img/empreendimentos/residencial-treviso.jpg",
   },
   {
     id: "emp-05",
@@ -104,7 +84,7 @@ export const EMPREENDIMENTOS = [
     previsaoEntrega: "2026-12-15",
     status: "ativo",
     updatedAt: "2026-10-20T16:00:00-03:00",
-    capa: capa("#854d0e", "#eab308", "Padova"),
+    capa: "assets/img/empreendimentos/residencial-padova.jpg",
   },
   {
     id: "emp-06",
@@ -121,7 +101,7 @@ export const EMPREENDIMENTOS = [
     previsaoEntrega: null,
     status: "ativo",
     updatedAt: "2026-12-16T09:00:00-03:00",
-    capa: capa("#991b1b", "#ef4444", "Nápoles"),
+    capa: "assets/img/empreendimentos/residencial-napoles.jpg",
   },
   {
     id: "emp-07",
@@ -138,7 +118,7 @@ export const EMPREENDIMENTOS = [
     previsaoEntrega: null,
     status: "ativo",
     updatedAt: "2026-12-16T09:00:00-03:00",
-    capa: capa("#7f1d1d", "#f87171", "Pádua"),
+    capa: "assets/img/empreendimentos/residencial-padua.jpg",
   },
   {
     id: "emp-08",
@@ -152,7 +132,7 @@ export const EMPREENDIMENTOS = [
     previsaoEntrega: null,
     status: "ativo",
     updatedAt: "2026-11-01T12:00:00-03:00",
-    capa: capa("#064e3b", "#059669", "SoHo Boa Vista"),
+    capa: "assets/img/empreendimentos/soho-boa-vista.jpg",
   },
   {
     id: "emp-09",
@@ -166,7 +146,7 @@ export const EMPREENDIMENTOS = [
     previsaoEntrega: "2027-04-30",
     status: "ativo",
     updatedAt: "2026-08-22T10:00:00-03:00",
-    capa: capa("#78350f", "#d97706", "Cremona"),
+    capa: "assets/img/empreendimentos/residencial-cremona.jpg",
   },
   {
     id: "emp-10",
@@ -180,7 +160,7 @@ export const EMPREENDIMENTOS = [
     previsaoEntrega: "2024-04-30",
     status: "inativo",
     updatedAt: "2025-05-10T10:00:00-03:00",
-    capa: capa("#0f172a", "#334155", "Vetorasso"),
+    capa: "assets/img/empreendimentos/residencial-vetorasso.jpg",
   },
   {
     id: "emp-11",
@@ -194,7 +174,7 @@ export const EMPREENDIMENTOS = [
     previsaoEntrega: "2028-06-30",
     status: "ativo",
     updatedAt: "2026-10-05T10:00:00-03:00",
-    capa: capa("#083344", "#0891b2", "SoHo JK"),
+    capa: "assets/img/empreendimentos/soho-jk.jpg",
   },
   {
     id: "emp-12",
@@ -208,7 +188,7 @@ export const EMPREENDIMENTOS = [
     previsaoEntrega: "2028-12-31",
     status: "ativo",
     updatedAt: "2026-11-01T12:00:00-03:00",
-    capa: capa("#1e3a8a", "#3b82f6", "Vista9"),
+    capa: "assets/img/empreendimentos/vista9.jpg",
   },
   {
     id: "emp-13",
@@ -222,7 +202,7 @@ export const EMPREENDIMENTOS = [
     previsaoEntrega: "2027-08-31",
     status: "ativo",
     updatedAt: "2026-09-25T11:00:00-03:00",
-    capa: capa("#713f12", "#f59e0b", "Carrara"),
+    capa: "assets/img/empreendimentos/residencial-carrara.jpg",
   },
   {
     id: "emp-14",
@@ -236,7 +216,7 @@ export const EMPREENDIMENTOS = [
     previsaoEntrega: "2027-06-30",
     status: "ativo",
     updatedAt: "2026-10-12T15:00:00-03:00",
-    capa: capa("#7c2d12", "#ea580c", "Marsala"),
+    capa: "assets/img/empreendimentos/residencial-marsala.jpg",
   },
   {
     id: "emp-15",
@@ -250,7 +230,7 @@ export const EMPREENDIMENTOS = [
     previsaoEntrega: "2026-10-31",
     status: "ativo",
     updatedAt: "2026-10-30T09:00:00-03:00",
-    capa: capa("#450a0a", "#dc2626", "Vilaparecis"),
+    capa: "assets/img/empreendimentos/loteamento-vilaparecis.jpg",
   },
   {
     id: "emp-16",
@@ -264,7 +244,7 @@ export const EMPREENDIMENTOS = [
     previsaoEntrega: "2027-03-31",
     status: "ativo",
     updatedAt: "2026-11-03T10:00:00-03:00",
-    capa: capa("#881337", "#f43f5e", "Piavon"),
+    capa: "assets/img/empreendimentos/residencial-piavon.jpg",
   },
   {
     id: "emp-17",
@@ -281,7 +261,7 @@ export const EMPREENDIMENTOS = [
     previsaoEntrega: null,
     status: "ativo",
     updatedAt: "2026-12-16T09:00:00-03:00",
-    capa: capa("#9a3412", "#f97316", "Morada do Sol"),
+    capa: "assets/img/empreendimentos/residencial-morada-do-sol.jpg",
   },
   {
     id: "emp-18",
@@ -298,7 +278,7 @@ export const EMPREENDIMENTOS = [
     previsaoEntrega: null,
     status: "ativo",
     updatedAt: "2026-12-16T09:00:00-03:00",
-    capa: capa("#b91c1c", "#fb7185", "Mazocato"),
+    capa: "assets/img/empreendimentos/residencial-mazocato.jpg",
   },
   {
     id: "emp-19",
@@ -315,7 +295,7 @@ export const EMPREENDIMENTOS = [
     previsaoEntrega: null,
     status: "ativo",
     updatedAt: "2026-12-16T09:00:00-03:00",
-    capa: capa("#7c2d12", "#ea580c", "Bari"),
+    capa: "assets/img/empreendimentos/residencial-bari.jpg",
   },
   {
     id: "emp-20",
@@ -332,7 +312,7 @@ export const EMPREENDIMENTOS = [
     previsaoEntrega: null,
     status: "ativo",
     updatedAt: "2026-12-16T09:00:00-03:00",
-    capa: capa("#065f46", "#34d399", "SoHo Smart"),
+    capa: "assets/img/empreendimentos/soho-smart.jpg",
   },
 ];
 

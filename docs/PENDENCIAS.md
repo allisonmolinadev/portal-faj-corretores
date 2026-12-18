@@ -35,7 +35,7 @@ Rótulos operacionais e falhas técnicas que **não estão no PDF** mas o portal
 - [ ] **Ícone da FAJ Empreendimentos em alta resolução (SVG de preferência)** — para favicon e ícones PWA (192, 512, maskable). Hoje usaremos recorte das logos PNG existentes como provisório.
 - [ ] **Logos das três linhas** (FAJ Invest, FAJ Level, FAJ Realiza) — para selos nos cards e filtros, se o design pedir. Hoje usamos chip de texto com cor por linha.
 - [ ] **Manual de marca da FAJ** (cores secundárias, tipografia complementar, voz) — para alinhar tokens e tom.
-- [ ] **Fotos de obra e capas reais dos empreendimentos** — hoje usamos SVG gradientes placeholder.
+- [ ] **Fotos de obra reais dos empreendimentos** — capas reais já aplicadas (18/12/2026); fotos de obra ainda são exemplo.
 
 ## 3. Decisões do produto a confirmar
 
@@ -46,7 +46,9 @@ Rótulos operacionais e falhas técnicas que **não estão no PDF** mas o portal
 - [ ] **Tablet (768–1023px)** — proposta: sidebar colapsada (ícones) à esquerda; sem bottom-nav. Precisa de alinhamento com designer.
 - [ ] Confirmar com o comercial quais imobiliárias recebem acesso a cada novo empreendimento.
 - [ ] Confirmar o tipo de produto do Residencial Morada do Sol.
-- [ ] Enviar capas, materiais e dados completos dos 6 novos empreendimentos.
+- [ ] Enviar materiais e dados completos dos 6 novos empreendimentos (capas já aplicadas).
+- [ ] **Capas a conferir** — Mazocato: a imagem "Angulo 2 - Humanizado" está na pasta do Mazocato, mas o "Angulo 1" aparece também na pasta da Morada do Sol. Bari: a pasta de panfleto tem renders internos com nome "FAJ_Padova_...".
+- [ ] **Books e 3D reais** — na prévia, book e 3D mostram os nomes reais dos arquivos do servidor (download simulado). Regra do Marketing: usar sempre o PDF mais leve. Confirmar a versão oficial do book de Vernazza (v1 ou v1.1), Treviso (v2.0 compactado ou 2026 v1), Cremona e Marsala. Sem book: Padova, Piavon e SoHo Smart (só ficha técnica prévia). Mapa completo fora do repositório: `01 - SISTEMAS/Mapa de materiais - Portal FAJ Corretores.csv`.
 - [ ] **Onde exibir tipo e unidades** — os campos `tipo` e `unidades` já estão nos dados, mas o PDF não prevê onde aparecem.
 - [ ] **Comunicado de exemplo `com-05`** fala de peças novas do Residencial Nápoles, que agora não tem materiais. Revisar ou remover.
 - [ ] **Categorias de materiais criadas pelo painel** — o PDF cita as 5 iniciais e menciona que o painel pode criar outras; precisamos de regra de nomes/unicidade/slug.
