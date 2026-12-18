@@ -188,6 +188,7 @@ function placeholder(variant, iconName, titulo, texto) {
  * com o nome do arquivo no centro (visual decente pra demonstrar o fluxo).
  */
 function previewImagem(arq, pastaId) {
+  if (arq.thumbnailUrl) return arq.thumbnailUrl;
   const colors = [
     ["#005bf2", "#1a72ff"], ["#10b981", "#047857"],
     ["#f59e0b", "#b45309"], ["#ef4444", "#991b1b"],

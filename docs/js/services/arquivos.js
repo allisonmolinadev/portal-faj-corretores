@@ -55,7 +55,7 @@ export async function baixarArquivo(pastaId, arquivoId) {
   const arq = arquivos.find((a) => a.id === arquivoId);
   if (!arq) throw { code: ERROR_CODES.NAO_ENCONTRADO };
 
-  // Arquivo de exemplo: PDF abre como PDF; outros tipos saem como .txt para não parecerem corrompidos.
+  // Arquivo de exemplo: PDF abre como PDF; imagem com prévia baixa a prévia; o resto sai como .txt.
   const linhas = [
     "Portal FAJ Corretores — arquivo de exemplo",
     `Arquivo: ${arq.nome}`,
@@ -64,6 +64,12 @@ export async function baixarArquivo(pastaId, arquivoId) {
   ];
   if (arq.tipo === "application/pdf") {
     return { blob: buildPlaceholderPdf(linhas), filename: arq.nome };
+  }
+  // Imagem com prévia leve: baixa a prévia (1280 px), identificada no nome.
+  if (arq.thumbnailUrl) {
+    const res = await fetch(arq.thumbnailUrl);
+    if (!res.ok) throw { code: ERROR_CODES.DOWNLOAD_FALHOU };
+    return { blob: await res.blob(), filename: arq.nome.replace(/\.[^.]+$/, "") + " (prévia).jpg" };
   }
   const blob = new Blob([linhas.join("\n") + "\n"], { type: "text/plain" });
   return { blob, filename: `${arq.nome}.txt` };
