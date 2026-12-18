@@ -91,7 +91,7 @@ Filtro por cidade em Produtos: `GET /empreendimentos?cidade=<Cidade|UF>` e `GET 
 | `atualizadoEm` | string (date) `YYYY-MM-DD` \| null | Exibido como "Atualizado em [Data]" abaixo do card |
 
 Ordem fixa das etapas: infraestrutura, fundação, estrutura, acabamento. Etapa `null` não aparece no card.
-Empreendimentos com `situacao` "lancamento" ou "pre_lancamento" não mostram o bloco, mesmo com dados. Com "em_obras", o bloco mostra "Andamento atual: Em obras".
+O bloco aparece em todo empreendimento. Valor `null` é exibido como "—" (anel/barra vazios). "Andamento atual" mostra o rótulo da `situacao` (Lançamento, Pré-lançamento, Em obras); com `situacao` null a linha some.
 Validação no servidor: rejeitar valores fora de 0–100 ou com mais de 2 casas decimais (`VALIDACAO`).
 
 ```json

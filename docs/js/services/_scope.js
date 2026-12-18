@@ -44,10 +44,10 @@ export function empreendimentosVisiveis(session) {
   if (!im) return [];
 
   const ativos = EMPREENDIMENTOS.filter((e) => e.status === "ativo");
-  const porLinha = ativos.filter((e) => im.linhas.includes(e.linhaId));
+  const porLinha = ativos.filter((e) => e.devTeste || im.linhas.includes(e.linhaId));
 
   if (!im.produtosEspecificos || im.produtosEspecificos.length === 0) return porLinha;
-  return porLinha.filter((e) => im.produtosEspecificos.includes(e.id));
+  return porLinha.filter((e) => e.devTeste || im.produtosEspecificos.includes(e.id));
 }
 
 /** Linhas visíveis para a sessão (filtradas pela imobiliária). */

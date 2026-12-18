@@ -5,7 +5,7 @@ import { icon } from "../ui/icons.js";
 import { EMPREENDIMENTO, PRODUTOS, SELOS, ERROS, SISTEMA, mensagemErro } from "../config/copy.js";
 import { ERROR_CODES } from "../config/constants.js";
 import { formatDate, formatMonthYear, formatLocal } from "../utils/format.js";
-import { statusObraBloco, temDadosObra } from "../ui/status-obra.js";
+import { statusObraBloco } from "../ui/status-obra.js";
 import { nomeLinha } from "../mock/linhas.js";
 import { showError, showSuccess } from "../ui/toast.js";
 import { renderNotFound } from "./not-found.js";
@@ -112,16 +112,13 @@ async function obraSection(emp) {
       : null,
   );
 
-  // Lançamento e pré-lançamento não mostram andamento; sem dados, o card some.
-  const mostraStatus = !["lancamento", "pre_lancamento"].includes(emp.situacao) && temDadosObra(emp.obra);
-  const status = mostraStatus
-    ? el("div", { class: "emp-status-obra" },
-        statusObraBloco({ obra: emp.obra, situacao: emp.situacao }),
-        emp.obra.atualizadoEm
-          ? el("p", { class: "status-obra-atualizado" }, EMPREENDIMENTO.atualizadoEm(formatDate(emp.obra.atualizadoEm)))
-          : null,
-      )
-    : null;
+  // Bloco em todo empreendimento (pedido em 18/12/2026); sem dado, mostra "—".
+  const status = el("div", { class: "emp-status-obra" },
+    statusObraBloco({ obra: emp.obra, situacao: emp.situacao }),
+    emp.obra?.atualizadoEm
+      ? el("p", { class: "status-obra-atualizado" }, EMPREENDIMENTO.atualizadoEm(formatDate(emp.obra.atualizadoEm)))
+      : null,
+  );
 
   const fotosWrap = el("div", { class: "emp-fotos" });
   try {

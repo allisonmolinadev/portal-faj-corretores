@@ -332,6 +332,7 @@ const DEV = typeof location !== "undefined" && new URLSearchParams(location.sear
 if (DEV) {
   EMPREENDIMENTOS.push({
     id: "emp-teste-obra",
+    devTeste: true,       // visível para qualquer perfil no modo dev
     nome: "Empreendimento de teste (modo dev)",
     linhaId: "invest",
     situacao: "em_obras",

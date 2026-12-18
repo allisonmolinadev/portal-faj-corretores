@@ -6,12 +6,18 @@
 import { el } from "../utils/dom.js";
 import { formatPercent } from "../utils/format.js";
 import { ETAPAS_OBRA } from "../config/constants.js";
-import { EMPREENDIMENTO } from "../config/copy.js";
+import { EMPREENDIMENTO, SELOS } from "../config/copy.js";
 
 const C = EMPREENDIMENTO.statusObra;
 const SVG = "http://www.w3.org/2000/svg";
 const RAIO = 22.5;                       // anel de 48px com traço de 3px
 const CIRC = 2 * Math.PI * RAIO;
+const SEM_DADO = "—";
+
+/** "32,08%" ou "—" quando o valor ainda não foi informado. */
+function textoPct(v) {
+  return isNum(v) ? formatPercent(clamp(v)) : SEM_DADO;
+}
 
 /** Tem algum dado de obra para mostrar? */
 export function temDadosObra(obra) {
@@ -24,12 +30,14 @@ export function progressBar(valor, rotulo, { animate = true } = {}) {
   const fillEl = el("span", { class: "progress-fill" });
   const bar = el("div", { class: "progress", role: "progressbar", "aria-valuemin": "0", "aria-valuemax": "100" }, fillEl);
   let v = clamp(valor);
+  let vazio = !isNum(valor);
   const aria = () => {
+    if (vazio) { bar.removeAttribute("aria-valuenow"); bar.setAttribute("aria-label", rotulo); return; }
     bar.setAttribute("aria-valuenow", String(v));
     bar.setAttribute("aria-label", `${rotulo}: ${formatPercent(v)}`);
   };
-  bar.fill = () => { fillEl.style.width = `${v}%`; };
-  bar.set = (novo) => { v = clamp(novo); aria(); bar.fill(); };
+  bar.fill = () => { fillEl.style.width = vazio ? "0%" : `${v}%`; };
+  bar.set = (novo) => { vazio = false; v = clamp(novo); aria(); bar.fill(); };
   aria();
   if (!animate) bar.fill();
   return bar;
@@ -55,16 +63,18 @@ export function progressRing(valor, rotulo, { animate = true } = {}) {
   const wrap = el("div", { class: "progress-ring-wrap", role: "progressbar", "aria-valuemin": "0", "aria-valuemax": "100" });
   wrap.appendChild(svg);
   let v = clamp(valor);
+  let vazio = !isNum(valor);
   const aria = () => {
+    if (vazio) { wrap.removeAttribute("aria-valuenow"); wrap.setAttribute("aria-label", rotulo); return; }
     wrap.setAttribute("aria-valuenow", String(v));
     wrap.setAttribute("aria-label", `${rotulo}: ${formatPercent(v)}`);
   };
   wrap.fill = () => {
     arco.style.strokeDashoffset = String(CIRC * (1 - v / 100));
     // Com 0%, só o trilho aparece.
-    arco.style.visibility = v > 0 ? "visible" : "hidden";
+    arco.style.visibility = !vazio && v > 0 ? "visible" : "hidden";
   };
-  wrap.set = (novo) => { v = clamp(novo); aria(); wrap.fill(); };
+  wrap.set = (novo) => { vazio = false; v = clamp(novo); aria(); wrap.fill(); };
   aria();
   if (!animate) wrap.fill();
   return wrap;
@@ -73,7 +83,7 @@ export function progressRing(valor, rotulo, { animate = true } = {}) {
 /** Box de uma etapa: círculo + nome + percentual. */
 export function etapaBox(nome, valor, opts) {
   const ring = progressRing(valor, nome, opts);
-  const pct = el("span", { class: "obra-etapa-pct" }, formatPercent(clamp(valor)));
+  const pct = el("span", { class: "obra-etapa-pct" }, textoPct(valor));
   const box = el("div", { class: "obra-etapa" },
     ring,
     el("div", { class: "obra-etapa-texto" },
@@ -86,28 +96,29 @@ export function etapaBox(nome, valor, opts) {
   return box;
 }
 
+/**
+ * Aparece em todo empreendimento. Valor não informado vira "—", com
+ * anel e barra vazios: nada de percentual inventado.
+ */
 export function statusObraBloco({ obra, situacao }) {
+  obra = obra || {};
   const animaveis = [];
 
-  let geral = null;
-  if (isNum(obra.avancoGeral)) {
-    const bar = progressBar(obra.avancoGeral, C.avancoGeral);
-    animaveis.push(bar);
-    geral = el("div", { class: "obra-geral" },
-      bar,
-      el("span", { class: "obra-geral-pct" }, formatPercent(clamp(obra.avancoGeral))),
-    );
-  }
+  const bar = progressBar(obra.avancoGeral, C.avancoGeral);
+  animaveis.push(bar);
+  const geral = el("div", { class: "obra-geral" },
+    bar,
+    el("span", { class: "obra-geral-pct" }, textoPct(obra.avancoGeral)),
+  );
 
-  const situacaoTxt = C.situacoes[situacao];
+  const situacaoTxt = C.situacoes[situacao] || SELOS[situacao];
   const andamento = situacaoTxt
     ? el("p", { class: "obra-andamento" }, `${C.andamentoAtual} `, el("strong", null, situacaoTxt))
     : null;
 
   const boxes = ETAPAS_OBRA
-    .filter((k) => isNum(obra.etapas?.[k]))
     .map((k) => {
-      const box = etapaBox(C.etapas[k], obra.etapas[k]);
+      const box = etapaBox(C.etapas[k], obra.etapas?.[k]);
       animaveis.push(box.ring);
       return box;
     });
@@ -116,7 +127,7 @@ export function statusObraBloco({ obra, situacao }) {
     el("h3", { class: "obra-status-titulo" }, C.titulo),
     geral,
     andamento,
-    boxes.length ? el("div", { class: "obra-etapas" }, ...boxes) : null,
+    el("div", { class: "obra-etapas" }, ...boxes),
   );
 
   // Preenche uma vez, quando o bloco entra na tela.

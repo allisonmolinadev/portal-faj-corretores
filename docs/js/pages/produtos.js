@@ -49,8 +49,7 @@ export function renderProdutos() {
   async function loadLinhas() {
     try {
       const linhas = await empreendimentosSvc.linhasDisponiveis();
-      // Regra do PDF: com 1 linha só, filtros somem.
-      if (linhas.length <= 1) {
+      if (linhas.length === 0) {
         filtros.hidden = true;
         return;
       }

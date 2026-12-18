@@ -4,7 +4,7 @@ import { USE_MOCK, ERROR_CODES, SITUACOES_EMPREENDIMENTO, TIPOS_EMPREENDIMENTO }
 import { getState } from "../state/store.js";
 import { api } from "./api.js";
 import { delay, clone, applyScenario, devEmptyList } from "./_mock.js";
-import { empreendimentosVisiveis, linhasVisiveis, podeVerEmpreendimento } from "./_scope.js";
+import { empreendimentosVisiveis, podeVerEmpreendimento } from "./_scope.js";
 import { empreendimentoPorId } from "../mock/empreendimentos.js";
 import { LINHAS } from "../mock/linhas.js";
 import { normalize } from "../utils/dom.js";
@@ -85,9 +85,6 @@ export async function linhasDisponiveis() {
   if (!USE_MOCK) return api.get("/empreendimentos/linhas");
   applyScenario();
   await delay();
-  const session = getState().session;
-  const ids = linhasVisiveis(session);
-  // Regra do PDF: com 1 linha só, o filtro some. Com mais, mostra as 3 linhas da FAJ.
-  if (ids.length <= 1) return clone(LINHAS.filter((l) => ids.includes(l.id)));
+  // Pedido do Marketing (18/12/2026): as 3 linhas da FAJ aparecem sempre no filtro.
   return clone(LINHAS);
 }

@@ -27,6 +27,7 @@ Rótulos operacionais e falhas técnicas que **não estão no PDF** mas o portal
 - [ ] `PRODUTOS.filtroTipo` → "Todos os tipos", "Casas", "Apartamento", "Loteamento", "Studios", "Salas comerciais" (pedido em 18/12/2026; fora do PDF). Confirmar singular/plural: "Apartamento" e "Loteamento" vieram no singular.
 - [ ] `PRODUTOS.filtroSemResultado` → "Nenhum empreendimento com esses filtros." (combinação de filtros sem resultado; fora do PDF).
 - [x] **Correções do Marketing (18/12/2026):** Treviso em Bady Bassitt; Vernazza em Catanduva (bairros de exemplo removidos); Cremona, Marsala, Carrara e Padova passaram para FAJ Realiza.
+- [ ] **Filtro de linha sempre visível** (pedido em 18/12/2026): as 3 linhas aparecem para todo usuário, mesmo de imobiliária com uma linha só. Isso contraria a regra do PDF ("com 1 linha só, filtros somem"). Atualizar o PDF.
 - [ ] **FAJ Level:** a linha voltou aos cadastros, mas nenhum empreendimento está nela ainda. Informar quais são.
 - [ ] **Tipo de produto faltando** em 13 empreendimentos (só Nápoles, Pádua, Bari, Mazocato, Morada do Sol, SoHo Smart e Vilaparecis têm). Sem tipo, o empreendimento só aparece em "Todos os tipos". Vilaparecis ficou como loteamento pelo próprio nome.
 - [ ] `percentualInvalido` → "Use um número de 0 a 100, com até duas casas decimais." (painel, campos do status da obra).
@@ -61,6 +62,7 @@ Rótulos operacionais e falhas técnicas que **não estão no PDF** mas o portal
   - Título: o pedido trazia "Status da Obra"; aplicado "Status da obra" pela regra de só a primeira letra maiúscula. Confirmar.
   - Novo visual (18/12/2026): barra geral + "Andamento atual" + boxes com círculo. Textos fora do PDF: "Andamento atual:", a situação "Em obras" (nova situação `em_obras`, sem selo nos cards) e o rótulo "Situação" no painel.
   - Raio dos boxes: o pedido falava em cerca de 16px; não há token de 16px, usado `--radius-sm` (14px).
+  - Bloco em todos os empreendimentos (pedido em 18/12/2026), inclusive lançamento e pré-lançamento. Sem dado, mostra "—". Confirmar se precisa de um texto de estado vazio.
   - O PDF não prevê estado vazio para a obra. Hoje, sem dados (ou em lançamento/pré-lançamento), o card simplesmente não aparece.
   - O campo "Etapa atual da obra" (texto livre) saiu dos dados, do painel e dos cards. Atualizar o PDF (seções Obra e Painel → Empreendimentos).
   - Nenhum empreendimento real tem dados de obra. Teste visual: "Empreendimento de teste (modo dev)", só com `?dev=1`.

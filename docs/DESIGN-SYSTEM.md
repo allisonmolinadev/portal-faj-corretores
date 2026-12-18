@@ -153,11 +153,12 @@ Classes: `.app`, `.main`, `.page`, `.page-header`, `.page-title`, `.page-sub`, `
 ### Status da obra (`.obra-status`)
 Componente em `js/ui/status-obra.js` + `css/components/status-obra.css`. Fica na seção "Obra" da página do empreendimento. Só tokens do tema; acompanha claro e escuro.
 - **Título** centralizado, caixa alta, bold, até 32px, `--color-text`.
-- **Barra geral** (`.progress`) 24px abaixo, largura total: trilho 14px, `--radius-pill`, `--color-surface-3`; preenchimento `--color-primary`. Percentual à direita, embaixo (16px, bold). Some se `avancoGeral` estiver vazio.
-- **Andamento atual** 20px abaixo, centralizado, caixa alta: rótulo em `--color-text-muted` + situação em bold `--color-text`. Só aparece se a situação tiver rótulo (hoje: "Em obras").
+- **Barra geral** (`.progress`) 24px abaixo, largura total: trilho 14px, `--radius-pill`, `--color-surface-3`; preenchimento `--color-primary`. Percentual à direita, embaixo (16px, bold). Sem valor, barra vazia e "—".
+- **Andamento atual** 20px abaixo, centralizado, caixa alta: rótulo em `--color-text-muted` + situação em bold `--color-text`. Some se o empreendimento não tiver situação.
 - **Boxes das etapas** (`.obra-etapa`) 48px abaixo: grade 1 / 2 / 4 colunas pela largura do bloco (container query: 560px e 1000px), gap 24px, mesma altura. Fundo `--color-surface-2`, raio `--radius-sm`, `--obra-box-shadow` (sombra só no claro) e `--obra-box-border` (borda só no escuro), padding 24px × 32px.
 - **Anel** (`progressRing`): SVG 48px, traço 3px, trilho `--color-border-strong`, arco `--color-primary`, do topo no sentido horário. Com 0%, só o trilho. 40px até o texto (nome 16px bold, percentual 18px regular).
-- Percentuais com `formatPercent()`: "32,08%".
+- Percentuais com `formatPercent()`: "32,08%". Valor não informado: "—", anel vazio, sem `aria-valuenow`.
+- O bloco aparece em todos os empreendimentos, com ou sem dados.
 - Animação: barra e anéis preenchem em 800ms quando o bloco entra na tela (IntersectionObserver, uma vez). Com `prefers-reduced-motion`, já nascem cheios.
 - Acessibilidade: barra e cada anel são `role="progressbar"` com `aria-valuemin/max/now` e `aria-label` ("Avanço geral: 28,10%", "Fundação: 90,00%").
 - Painel: `etapaBox(nome, valor, { animate: false })` e `progressBar(...)` dão a prévia ao lado de cada campo (`.obra-campo`).
