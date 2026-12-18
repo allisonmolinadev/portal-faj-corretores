@@ -3,6 +3,7 @@
 import { el } from "../utils/dom.js";
 import { nomeLinha } from "../mock/linhas.js";
 import { SELOS, PRODUTOS } from "../config/copy.js";
+import { formatLocal } from "../utils/format.js";
 
 /**
  * @param {object} emp   Empreendimento
@@ -16,12 +17,14 @@ export function empreendimentoCard(emp, {
   showLocation = false,
   showAction = false,
 } = {}) {
-  const tag = atualizadoRecentemente
-    ? el("span", { class: "badge badge-atualizado card-media-tag" }, SELOS.atualizado)
-    : null;
+  const selos = [
+    SELOS[emp.situacao] ? el("span", { class: `badge badge-${emp.situacao} card-media-tag` }, SELOS[emp.situacao]) : null,
+    atualizadoRecentemente ? el("span", { class: "badge badge-atualizado card-media-tag" }, SELOS.atualizado) : null,
+  ].filter(Boolean);
+  const tags = selos.length ? el("div", { class: "card-media-tags" }, ...selos) : null;
 
   const metaParts = [nomeLinha(emp.linhaId)];
-  if (showLocation) metaParts.push(`${emp.bairro}, ${emp.cidade}`);
+  if (showLocation) metaParts.push(formatLocal(emp.bairro, emp.cidade));
   if (emp.etapaAtual) metaParts.push(emp.etapaAtual);
   const metaText = metaParts.filter(Boolean).join(" · ");
 
@@ -39,7 +42,7 @@ export function empreendimentoCard(emp, {
       "aria-label": `${emp.nome}. ${metaText}`,
     },
     el("img", { src: emp.capa, alt: "", loading: "lazy" }),
-    tag,
+    tags,
     body,
   );
 }

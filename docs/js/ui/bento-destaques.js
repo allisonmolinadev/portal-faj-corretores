@@ -12,7 +12,7 @@
 import { el } from "../utils/dom.js";
 import { icon } from "./icons.js";
 import { nomeLinha } from "../mock/linhas.js";
-import { formatDate } from "../utils/format.js";
+import { formatDate, formatLocal } from "../utils/format.js";
 import { PRODUTOS, SELOS, EMPREENDIMENTO, INICIO, AGENDA, COMUNICADOS } from "../config/copy.js";
 
 const TIPO_LABEL = {
@@ -66,11 +66,12 @@ function bentoEmpreendimento(emp, atualizado) {
   const linha = nomeLinha(emp.linhaId);
 
   const badges = el("div", { class: "bento-badges" });
+  if (SELOS[emp.situacao]) badges.appendChild(el("span", { class: `badge badge-${emp.situacao}` }, SELOS[emp.situacao]));
   if (atualizado) badges.appendChild(el("span", { class: "badge badge-atualizado" }, SELOS.atualizado));
   if (linha) badges.appendChild(el("span", { class: "badge" }, linha));
 
   const meta = [];
-  if (emp.bairro && emp.cidade) meta.push(`${emp.bairro}, ${emp.cidade}`);
+  if (emp.cidade) meta.push(formatLocal(emp.bairro, emp.cidade));
   if (emp.etapaAtual) meta.push(emp.etapaAtual);
 
   const body = el("div", { class: "bento-card-body" },

@@ -42,16 +42,6 @@ export const MATERIAIS = [
   { id: "mat-042", empreendimentoId: "emp-05", categoriaId: "posts",  nome: "Posts Residencial Padova — pré-entrega",descricao: null, arquivo: "drive://boulevard/posts-pre.zip", createdAt: T("2026-11-03T10:00:00-03:00"), updatedAt: T("2026-11-03T10:00:00-03:00") },
   { id: "mat-043", empreendimentoId: "emp-05", categoriaId: "videos", nome: "Vídeo acabamento Residencial Padova",    descricao: null, arquivo: "drive://boulevard/acab.mp4",      createdAt: T("2026-10-15T10:00:00-03:00"), updatedAt: T("2026-10-15T10:00:00-03:00") },
 
-  // Residencial Nápoles (realiza)
-  { id: "mat-050", empreendimentoId: "emp-06", categoriaId: "book",   nome: "Book Residencial Nápoles",         descricao: null, arquivo: "drive://florcerrado/book.pdf",    createdAt: T("2026-03-01T10:00:00-03:00"), updatedAt: T("2026-11-04T10:00:00-03:00") },
-  { id: "mat-051", empreendimentoId: "emp-06", categoriaId: "tres_d", nome: "3D Residencial Nápoles",           descricao: null, arquivo: "drive://florcerrado/3d.zip",      createdAt: T("2026-03-10T10:00:00-03:00"), updatedAt: T("2026-03-10T10:00:00-03:00") },
-  { id: "mat-052", empreendimentoId: "emp-06", categoriaId: "posts",  nome: "Posts Residencial Nápoles",        descricao: null, arquivo: "drive://florcerrado/posts.zip",   createdAt: T("2026-10-10T10:00:00-03:00"), updatedAt: T("2026-10-10T10:00:00-03:00") },
-  { id: "mat-053", empreendimentoId: "emp-06", categoriaId: "videos", nome: "Vídeo entrega Residencial Nápoles",descricao: null, arquivo: null,                              createdAt: T("2026-03-01T10:00:00-03:00"), updatedAt: T("2026-03-01T10:00:00-03:00") },
-
-  // Residencial Pádua (realiza) — entregue
-  { id: "mat-060", empreendimentoId: "emp-07", categoriaId: "book",   nome: "Book Residencial Pádua",               descricao: null, arquivo: "drive://vilanova/book.pdf",       createdAt: T("2025-08-01T10:00:00-03:00"), updatedAt: T("2026-07-15T10:00:00-03:00") },
-  { id: "mat-061", empreendimentoId: "emp-07", categoriaId: "posts",  nome: "Posts Residencial Pádua",              descricao: null, arquivo: "drive://vilanova/posts.zip",      createdAt: T("2026-07-15T10:00:00-03:00"), updatedAt: T("2026-07-15T10:00:00-03:00") },
-
   // SoHo Boa Vista (invest) — em projeto, só book inicial
   { id: "mat-070", empreendimentoId: "emp-08", categoriaId: "book",   nome: "Book preliminar SoHo Boa Vista",    descricao: null, arquivo: "drive://jequitiba/book-prev.pdf", createdAt: T("2026-11-01T10:00:00-03:00"), updatedAt: T("2026-11-01T10:00:00-03:00") },
   { id: "mat-071", empreendimentoId: "emp-08", categoriaId: "tres_d", nome: "3D SoHo Boa Vista",                 descricao: null, arquivo: null,                              createdAt: T("2026-11-01T10:00:00-03:00"), updatedAt: T("2026-11-01T10:00:00-03:00") },

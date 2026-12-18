@@ -4,7 +4,7 @@ import { el } from "../utils/dom.js";
 import { icon } from "../ui/icons.js";
 import { EMPREENDIMENTO, PRODUTOS, SELOS, ERROS, SISTEMA, mensagemErro } from "../config/copy.js";
 import { ERROR_CODES } from "../config/constants.js";
-import { formatDate, formatMonthYear } from "../utils/format.js";
+import { formatDate, formatMonthYear, formatLocal } from "../utils/format.js";
 import { nomeLinha } from "../mock/linhas.js";
 import { showError, showSuccess } from "../ui/toast.js";
 import { renderNotFound } from "./not-found.js";
@@ -68,10 +68,11 @@ function hero(emp) {
     el("div", { class: "emp-hero-body" },
       el("div", { class: "emp-hero-badges" },
         el("span", { class: "badge badge-soft" }, nomeLinha(emp.linhaId)),
+        SELOS[emp.situacao] ? el("span", { class: `badge badge-${emp.situacao}` }, SELOS[emp.situacao]) : null,
         emp.status === "inativo" ? el("span", { class: "badge badge-neutral" }, "Inativo") : null,
       ),
       el("h1", { class: "emp-hero-titulo" }, emp.nome),
-      el("p", { class: "emp-hero-meta" }, `${emp.bairro}, ${emp.cidade} — ${emp.uf}`),
+      el("p", { class: "emp-hero-meta" }, `${formatLocal(emp.bairro, emp.cidade)} — ${emp.uf}`),
     ),
   );
 }

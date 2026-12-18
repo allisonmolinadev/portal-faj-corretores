@@ -63,7 +63,11 @@ Campos são os mínimos. Backend pode adicionar `createdAt`, `updatedAt`, soft-d
 | `id` | string | sim | |
 | `nome` | string | sim | |
 | `linhaId` | string | sim | FK → Linha |
-| `bairro`, `cidade`, `uf` | string | sim | |
+| `situacao` | `"lancamento" | "pre_lancamento" | null` | não | Selo no card e na página. Ordem de exibição: lançamento, pré-lançamento, demais |
+| `tipo` | string | não | Ex.: "Apartamento", "Casa", "Studio". Ainda não exibido na tela |
+| `unidades` | number | não | Total de unidades. Ainda não exibido na tela |
+| `bairro` | string | não | Vazio = a tela mostra só a cidade |
+| `cidade`, `uf` | string | sim | |
 | `sobre` | string | não | Texto livre |
 | `etapaAtual` | string | não | Ex.: "Alvenaria do 12º pavimento" |
 | `previsaoEntrega` | string (date) `YYYY-MM-DD` | não | |

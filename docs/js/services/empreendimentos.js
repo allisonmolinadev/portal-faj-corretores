@@ -1,6 +1,6 @@
 /** Serviço de empreendimentos. Aplica regras de visibilidade. */
 
-import { USE_MOCK, ERROR_CODES } from "../config/constants.js";
+import { USE_MOCK, ERROR_CODES, SITUACOES_EMPREENDIMENTO } from "../config/constants.js";
 import { getState } from "../state/store.js";
 import { api } from "./api.js";
 import { delay, clone, applyScenario, devEmptyList } from "./_mock.js";
@@ -29,7 +29,16 @@ export async function listar({ linha = null, busca = "" } = {}) {
       normalize(e.cidade).includes(q)
     );
   }
-  return clone(data);
+  return clone(ordenarPorSituacao(data));
+}
+
+/** Lançamento → pré-lançamento → demais, mantendo a ordem original dentro de cada grupo. */
+function ordenarPorSituacao(lista) {
+  const rank = (e) => {
+    const i = SITUACOES_EMPREENDIMENTO.indexOf(e.situacao);
+    return i === -1 ? SITUACOES_EMPREENDIMENTO.length : i;
+  };
+  return lista.slice().sort((a, b) => rank(a) - rank(b));
 }
 
 export async function obter(id) {

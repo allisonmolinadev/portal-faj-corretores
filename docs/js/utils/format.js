@@ -56,6 +56,11 @@ export function diffDays(input) {
 }
 
 /** Pega o primeiro nome (para a saudação). */
+/** "Bairro, cidade" ou só a cidade quando o bairro está vazio. */
+export function formatLocal(bairro, cidade) {
+  return [bairro, cidade].filter(Boolean).join(", ");
+}
+
 export function firstName(full) {
   if (!full) return "";
   return String(full).trim().split(/\s+/)[0];

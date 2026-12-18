@@ -44,6 +44,11 @@ Rótulos operacionais e falhas técnicas que **não estão no PDF** mas o portal
 - [ ] **Backend** — endpoint e stream de download, integração com Drive, login, permissões reais, notificações, e-mails.
 - [ ] **Confirmar `.ics` no cliente** — o PDF deixa como "se o desenvolvimento permitir". Nossa decisão: **vamos fazer no navegador** (sem backend). Precisa de validação pela equipe.
 - [ ] **Tablet (768–1023px)** — proposta: sidebar colapsada (ícones) à esquerda; sem bottom-nav. Precisa de alinhamento com designer.
+- [ ] Confirmar com o comercial quais imobiliárias recebem acesso a cada novo empreendimento.
+- [ ] Confirmar o tipo de produto do Residencial Morada do Sol.
+- [ ] Enviar capas, materiais e dados completos dos 6 novos empreendimentos.
+- [ ] **Onde exibir tipo e unidades** — os campos `tipo` e `unidades` já estão nos dados, mas o PDF não prevê onde aparecem.
+- [ ] **Comunicado de exemplo `com-05`** fala de peças novas do Residencial Nápoles, que agora não tem materiais. Revisar ou remover.
 - [ ] **Categorias de materiais criadas pelo painel** — o PDF cita as 5 iniciais e menciona que o painel pode criar outras; precisamos de regra de nomes/unicidade/slug.
 
 ## 4. Melhorias futuras

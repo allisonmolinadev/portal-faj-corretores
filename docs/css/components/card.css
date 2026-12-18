@@ -80,11 +80,19 @@
   backdrop-filter: blur(6px);
 }
 
-.card-media .card-media-tag {
+/* Selos sobre a capa (situação + "Atualizado"), empilhados no canto superior esquerdo. */
+.card-media .card-media-tags {
   position: absolute;
   top: var(--space-4);
   left: var(--space-4);
+  right: var(--space-4);
   z-index: 3;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.card-media .card-media-tag {
   -webkit-backdrop-filter: blur(6px);
   backdrop-filter: blur(6px);
   background: rgba(255,255,255,0.18);

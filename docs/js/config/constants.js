@@ -15,6 +15,9 @@ export const MOCK_DELAY = { min: 300, max: 700 };
  */
 export const TODAY_OVERRIDE = "2026-11-06T12:00:00-03:00";
 
+/** Situação comercial do empreendimento: ordem de exibição em Produtos e no Início (sem situação vem depois). */
+export const SITUACOES_EMPREENDIMENTO = ["lancamento", "pre_lancamento"];
+
 /** Janela em dias dos selos "Novo" e "Atualizado". */
 export const WINDOW_NOVIDADE_DIAS = 7;
 

@@ -100,12 +100,6 @@ export const NOTIFICACOES = [
     link: "/agenda/cp-06",
     createdAt: "2026-10-30T11:00:00-03:00", lidaEm: null,
   },
-  {
-    id: "n-031", corretorId: "c-008", tipo: "material_atualizado",
-    payload: { categoria: "Book", empreendimento: "Residencial Nápoles" },
-    link: "/produtos/emp-06",
-    createdAt: "2026-11-04T10:00:00-03:00", lidaEm: null,
-  },
 ];
 
 export function notificacoesPorCorretor(corretorId) {

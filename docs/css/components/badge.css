@@ -23,6 +23,8 @@
 .badge-atualizado  { background: var(--color-info-bg); color: var(--color-info); }
 .badge-importante  { background: var(--color-warning-bg); color: var(--color-warning); }
 .badge-convite     { background: var(--color-primary-soft); color: var(--color-primary); }
+.badge-lancamento     { background: var(--color-success-bg); color: var(--color-success); }
+.badge-pre_lancamento { background: var(--color-warning-bg); color: var(--color-warning); }
 
 .badge-line-invest  { background: rgba(16,185,129,0.15); color: var(--line-invest); }
 .badge-line-level   { background: rgba(245,158,11,0.15); color: var(--line-level); }

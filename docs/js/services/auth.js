@@ -29,6 +29,7 @@ const delay = () => new Promise((r) => setTimeout(r, MOCK_DELAY.min + Math.rando
 const CREDENCIAIS = {
   "camila@vitrineimoveis.com.br":        "corretor_simples",
   "rafael@premierimoveis.com.br":        "corretor_3linhas",
+  "andre@novaeraimoveis.com.br":         "corretor_realiza",
   "contato@premierimoveis.com.br":       "imobiliaria",
   "eduardo@fajempreendimentos.com.br":   "admin",
   "marcos@fajempreendimentos.com.br":    "gestor_comercial",

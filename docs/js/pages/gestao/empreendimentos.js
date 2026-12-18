@@ -9,6 +9,7 @@ import { field } from "../../ui/field.js";
 import { confirmDialog } from "../../ui/confirm-dialog.js";
 import { showError, showSuccess } from "../../ui/toast.js";
 import { GESTAO, SISTEMA, mensagemErro } from "../../config/copy.js";
+import { formatLocal } from "../../utils/format.js";
 import { getState } from "../../state/store.js";
 import { nomeLinha } from "../../mock/linhas.js";
 import { empreendimentos } from "../../services/gestao.js";
@@ -59,7 +60,7 @@ export function renderGestaoEmpreendimentos() {
         columns: [
           { key: "nome", label: "Nome" },
           { key: "linha", label: "Linha", render: (r) => nomeLinha(r.linhaId) || "—" },
-          { key: "local", label: "Bairro / Cidade", render: (r) => `${r.bairro}, ${r.cidade}` },
+          { key: "local", label: "Bairro / Cidade", render: (r) => formatLocal(r.bairro, r.cidade) },
           { key: "status", label: "Status", render: (r) => statusBadge(r.status) },
         ],
         rows: state.data,

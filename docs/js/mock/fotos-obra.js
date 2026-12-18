@@ -25,10 +25,6 @@ export const FOTOS_OBRA = [
   // SoHo Square — início de obra
   { id: "foto-30", empreendimentoId: "emp-02", mesReferencia: "2026-10", nomePasta: "Outubro 2026",   arquivo: "drive://mirante/fotos/2026-10/", createdAt: "2026-10-28T10:00:00-03:00", updatedAt: "2026-10-28T10:00:00-03:00" },
 
-  // Residencial Nápoles
-  { id: "foto-40", empreendimentoId: "emp-06", mesReferencia: "2026-10", nomePasta: "Outubro 2026",   arquivo: "drive://florcerrado/fotos/2026-10/", createdAt: "2026-10-29T10:00:00-03:00", updatedAt: "2026-10-29T10:00:00-03:00" },
-  { id: "foto-41", empreendimentoId: "emp-06", mesReferencia: "2026-09", nomePasta: "Setembro 2026",  arquivo: "drive://florcerrado/fotos/2026-09/", createdAt: "2026-09-30T10:00:00-03:00", updatedAt: "2026-09-30T10:00:00-03:00" },
-
   // Residencial Cremona
   { id: "foto-50", empreendimentoId: "emp-09", mesReferencia: "2026-08", nomePasta: "Agosto 2026",    arquivo: "drive://serraazul/fotos/2026-08/", createdAt: "2026-08-22T10:00:00-03:00", updatedAt: "2026-08-22T10:00:00-03:00" },
 ];

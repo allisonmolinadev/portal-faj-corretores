@@ -167,6 +167,8 @@ export const SELOS = {
   atualizado: "Atualizado",
   importante: "Importante",
   convite: "Convite",
+  lancamento: "Lançamento",
+  pre_lancamento: "Pré-lançamento",
 };
 
 export const ERROS = {

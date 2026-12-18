@@ -54,6 +54,7 @@ function equipeSession(id) {
 export const USUARIOS_MOCK = {
   get corretor_simples()  { return corretorSession("c-001"); },
   get corretor_3linhas()  { return corretorSession("c-002"); },
+  get corretor_realiza()  { return corretorSession("c-008"); },
   get imobiliaria()       { return imobiliariaSession("im-02"); },
   get admin()             { return equipeSession("mb-10"); },
   get gestor_comercial()  { return equipeSession("mb-11"); },
@@ -63,6 +64,7 @@ export const USUARIOS_MOCK = {
 export const DEV_PROFILES = [
   { value: "corretor_simples",  label: "Corretor — 1 linha" },
   { value: "corretor_3linhas",  label: "Corretor — 3 linhas" },
+  { value: "corretor_realiza",  label: "Corretor — só FAJ Realiza" },
   { value: "imobiliaria",       label: "Login da imobiliária" },
   { value: "admin",             label: "Administrador geral" },
   { value: "gestor_comercial",  label: "Gestor comercial" },
