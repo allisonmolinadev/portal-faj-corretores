@@ -12,7 +12,7 @@
 
 import { USE_MOCK, ERROR_CODES } from "../config/constants.js";
 import { api } from "./api.js";
-import { delay, clone, applyScenario, devDownloadError } from "./_mock.js";
+import { delay, clone, applyScenario, devDownloadError, buildPlaceholderPdf } from "./_mock.js";
 import { getState } from "../state/store.js";
 import { podeVerEmpreendimento } from "./_scope.js";
 import { arquivosDaPasta } from "../mock/arquivos.js";
@@ -55,9 +55,18 @@ export async function baixarArquivo(pastaId, arquivoId) {
   const arq = arquivos.find((a) => a.id === arquivoId);
   if (!arq) throw { code: ERROR_CODES.NAO_ENCONTRADO };
 
-  const content = `Portal FAJ Corretores — arquivo de exemplo\nArquivo: ${arq.nome}\nTamanho: ${arq.tamanho} bytes\nGerado em: ${new Date().toISOString()}\n`;
-  const blob = new Blob([content], { type: "text/plain" });
-  return { blob, filename: arq.nome };
+  // Arquivo de exemplo: PDF abre como PDF; outros tipos saem como .txt para não parecerem corrompidos.
+  const linhas = [
+    "Portal FAJ Corretores — arquivo de exemplo",
+    `Arquivo: ${arq.nome}`,
+    `Tamanho do arquivo oficial: ${(arq.tamanho / 1048576).toFixed(1).replace(".", ",")} MB`,
+    "O arquivo oficial será baixado do Drive quando o portal estiver no ar.",
+  ];
+  if (arq.tipo === "application/pdf") {
+    return { blob: buildPlaceholderPdf(linhas), filename: arq.nome };
+  }
+  const blob = new Blob([linhas.join("\n") + "\n"], { type: "text/plain" });
+  return { blob, filename: `${arq.nome}.txt` };
 }
 
 /** Dispara o download no navegador. */
